@@ -14,5 +14,5 @@ tmp/
 coverage/
 .DS_Store
 
-supabase-prod-ca.crt
+
 __show.js
