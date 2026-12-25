@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fcf7f1" />
+    <title>Pusat Kendali Pantry - PantryBook UNIDA</title>
+    <link rel="icon" type="image/x-icon" href="/assets/pantrybook-favicon.ico" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/script.js" defer></script>
+    <script src="/admin-dashboard.js" defer></script>
+  </head>
+  <body class="dashboard-page admin-control-page">
+    <div class="dashboard-layout">
+      <aside class="dashboard-sidebar" aria-label="Navigasi PantryBook"></aside>
+
+      <div class="dashboard-main">
+        <header class="admin-control-topbar">
+          <div class="admin-control-topbar__identity"><strong>PantryBook UNIDA Admin Tataboga</strong><span>•</span><small>Kampus Putri Mantingan</small></div>
+          <div class="admin-control-topbar__tools">
+            <div class="admin-control-search">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/></svg>
+              <input id="dashboardSearch" type="search" maxlength="100" placeholder="Cari mahasiswa, NIM, atau kompor..." autocomplete="off" aria-label="Cari mahasiswa, NIM, atau kompor" aria-controls="dashboardSearchResults" aria-expanded="false" />
+              <div class="admin-control-search__results" id="dashboardSearchResults" role="listbox" aria-label="Hasil pencarian" hidden></div>
+            </div>
+            <button class="dashboard-icon-button" type="button" aria-label="Notifikasi" aria-expanded="false" data-notifications-trigger><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4"/><path d="M19 3v3m-1.5-1.5h3"/></svg><span class="dashboard-notification-dot" aria-hidden="true" hidden></span></button>
+            <span class="admin-control-topbar__balance"><span>Saldo Kas:</span><strong id="dashboardHeaderBalance">Memuat...</strong></span>
+          </div>
+        </header>
+
+        <main class="dashboard-content admin-control-content">
+          <section class="admin-control-heading">
+            <div>
+              <span class="admin-control-eyebrow"><i></i>PUSAT KENDALI PENGURUS <b>·</b><span id="dashboardDateLabel">Memuat tanggal...</span></span>
+              <h1>Pusat Kendali Pantry &amp; Pengelolaan Kunci</h1>
+              <p>Pastikan regulasi keamanan kompor gas, serah terima kunci fisik, dan kebersihan terpenuhi sebelum sesi ditutup.</p>
+            </div>
+            <button class="admin-control-refresh" id="dashboardRefresh" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-5L4 8"/><path d="M4 4v4h4m-4 5a8 8 0 0 0 14 5l2-2m0 4v-4h-4"/></svg><span>Segarkan</span></button>
+          </section>
+
+          <p class="admin-control-message" id="dashboardMessage" role="status" aria-live="polite" hidden></p>
+          <p class="admin-control-generated" id="dashboardGeneratedAt">Memuat ringkasan...</p>
+
+          <section class="admin-control-metrics" aria-label="Ringkasan hari ini">
+            <article class="admin-control-metric admin-control-metric--sessions">
+              <div class="admin-control-metric__top"><span>Sesi Aktif Hari Ini</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3v3m10-3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v13H4V6a1 1 0 0 1 1-1Z"/></svg></i></div>
+              <strong id="dashboardActiveSessions">—</strong>
+              <small id="dashboardLocationDistribution">Menghitung dari booking disetujui...</small>
+            </article>
+            <article class="admin-control-metric admin-control-metric--keys">
+              <div class="admin-control-metric__top"><span>Menunggu Pengambilan Kunci</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="14" r="4"/><path d="M11 11 19 3m-4 4 3 3m-6-1 3 3"/></svg></i></div>
+              <strong id="dashboardPendingKeys">—</strong>
+              <small>Booking disetujui tanpa catatan pengambilan</small>
+            </article>
+            <article class="admin-control-metric admin-control-metric--sop">
+              <div class="admin-control-metric__top"><span>Perlu Verifikasi SOP &amp; Kunci</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="m8 12 2.5 2.5L16 9m-8-7v3m8-3v3"/></svg></i></div>
+              <strong id="dashboardPendingVerification">—</strong>
+              <small id="dashboardSopHint">Memeriksa checklist dan pengembalian kunci...</small>
+            </article>
+            <article class="admin-control-metric admin-control-metric--cash">
+              <div class="admin-control-metric__top"><span>Saldo Kas Pantry</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18m-6 4h3"/></svg></i></div>
+              <strong id="dashboardCashBalance">Memuat...</strong>
+              <small>Audit kas dari transaksi tercatat</small>
+            </article>
+          </section>
+
+          <section class="admin-control-followups" aria-labelledby="dashboardFollowUpTitle">
+            <header class="admin-control-section-heading">
+              <div><h2 id="dashboardFollowUpTitle">Perlu Tindak Lanjut</h2><p>Daftar sesi yang memerlukan pengambilan/pengembalian kunci atau verifikasi SOP.</p></div>
+              <a class="admin-control-primary-link" href="/admin/keys"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="14" r="4"/><path d="M11 11 19 3m-4 4 3 3m-6-1 3 3"/></svg>Kelola Kunci</a>
+            </header>
+            <div class="admin-control-followup-list" id="dashboardFollowUps"><p class="admin-control-empty">Memuat tindak lanjut...</p></div>
+          </section>
+
+          <section class="admin-control-upcoming" aria-labelledby="dashboardUpcomingTitle">
+            <header class="admin-control-section-heading">
+              <div><h2 id="dashboardUpcomingTitle">Pemesanan Aktif dan Mendatang</h2><p>Ikhtisar reservasi terdekat pada dapur asrama mahasiswi.</p></div>
+              <a class="admin-control-text-link" href="/admin/bookings">Lihat Semua <span aria-hidden="true">→</span></a>
+            </header>
+            <div class="admin-control-table-wrap">
+              <table class="admin-control-table">
+                <thead><tr><th scope="col">Mahasiswi &amp; NIM</th><th scope="col">Lokasi Pantry</th><th scope="col">Unit Kompor</th><th scope="col">Perkiraan Waktu Mulai</th><th scope="col">Status Pemesanan / Kunci</th></tr></thead>
+                <tbody id="dashboardUpcomingRows"><tr><td class="admin-control-empty" colspan="5">Memuat pemesanan...</td></tr></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="admin-control-finance" aria-labelledby="dashboardFinanceTitle">
+            <header class="admin-control-section-heading">
+              <div><h2 id="dashboardFinanceTitle">Ringkasan Keuangan Pantry</h2><p>Status kas operasional untuk tabung gas LPG, sabun, dan pemeliharaan alat.</p></div>
+              <a class="admin-control-primary-link" href="/admin/finance"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16m-11 5h4"/></svg>Kelola Keuangan</a>
+            </header>
+            <div class="admin-control-finance-grid">
+              <article class="admin-control-finance-card"><span>Saldo Kas Pantry <i aria-hidden="true">▣</i></span><strong id="dashboardFinanceBalance">Memuat...</strong><small>Saldo berdasarkan transaksi tercatat</small></article>
+              <article class="admin-control-finance-card"><span>Infak Terkumpul Minggu Ini <i aria-hidden="true">♧</i></span><strong id="dashboardWeeklyDonations">Memuat...</strong><small id="dashboardDonationPeriod">Kotak infak fisik dihitung berkala</small></article>
+              <article class="admin-control-finance-card admin-control-finance-card--expense"><span>Pengeluaran Terakhir <i aria-hidden="true">▤</i></span><strong id="dashboardLatestExpense">Memuat...</strong><small id="dashboardExpenseDescription">Mengambil transaksi pengeluaran terakhir...</small></article>
+            </div>
+            <p class="admin-control-finance-note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>Sumber pemasukan berasal dari kotak infak/sedekah sukarela santriwati (non-wajib). Angka di atas merupakan rekap pencatatan, bukan klaim verifikasi bendahara.</p>
+          </section>
+
+          <footer class="admin-control-footer"><span><strong>PantryBook UNIDA</strong> · Kampus Putri Mantingan · Bagian Tataboga</span><span id="dashboardFooterTime">Data diperbarui saat diminta.</span></footer>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

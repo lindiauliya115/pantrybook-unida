@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5efe5" />
+    <title>Ringkasan Operasional - PantryBook UNIDA</title>
+    <link rel="icon" type="image/x-icon" href="/assets/pantrybook-favicon.ico" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/script.js" defer></script>
+  </head>
+  <body class="dashboard-page admin-page">
+    <div class="dashboard-layout">
+      <aside class="dashboard-sidebar" aria-label="Navigasi PantryBook"></aside>
+
+      <div class="dashboard-main">
+        <header class="admin-profile-topbar">
+          <div><strong>PantryBook UNIDA Admin</strong><span>•</span><small>Kampus Putri Mantingan</small></div>
+          <div class="admin-profile-topbar__right">
+            <button class="dashboard-icon-button" type="button" aria-label="Notifikasi" aria-expanded="false" data-notifications-trigger>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4"/></svg>
+              <span class="dashboard-notification-dot" aria-hidden="true" hidden></span>
+            </button>
+            <span class="admin-profile-topbar__user">
+              <span class="admin-profile-avatar-mini" data-admin-initials>AD</span>
+              <span data-admin-top-name>Admin</span>
+            </span>
+          </div>
+        </header>
+
+        <main class="dashboard-content admin-management">
+          <div class="admin-bookings-heading">
+            <div>
+              <span class="admin-bookings-eyebrow">RINGKASAN OPERASIONAL · AREA ADMIN</span>
+              <h1>Pengelolaan Pengguna</h1>
+              <p>Kelola data lengkap mahasiswa dan admin, status akun, serta pengajuan koreksi profil dari mahasiswa.</p>
+            </div>
+            <div class="admin-bookings-summary" aria-label="Ringkasan pengguna">
+              <article class="admin-bookings-summary__item is-approved"><span><i></i>Pengguna</span><strong id="adminUserCount">—</strong></article>
+              <article class="admin-bookings-summary__item is-pending"><span><i></i>Koreksi Menunggu</span><strong id="adminCorrectionCount">—</strong></article>
+            </div>
+          </div>
+
+          <p class="admin-bookings-message" id="portalMessage" role="status" aria-live="polite" hidden></p>
+
+          <section class="admin-bookings-panel admin-panel-card" aria-labelledby="adminUsersHeading">
+            <div class="admin-bookings-toolbar">
+              <label class="admin-bookings-search" for="adminUserSearch">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m16 16 4 4"/></svg>
+                <input id="adminUserSearch" type="search" maxlength="100" placeholder="Cari nama, email, NIM, atau asrama..." autocomplete="off" />
+              </label>
+              <button type="button" class="profile-button profile-button--brown" data-add-user>+ Tambah Pengguna</button>
+            </div>
+            <div class="admin-bookings-table-wrap">
+              <table class="admin-bookings-table admin-user-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Nama &amp; NIM</th>
+                    <th scope="col">Email Kampus</th>
+                    <th scope="col">Akademik &amp; Asrama</th>
+                    <th scope="col">Role</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody data-admin-users>
+                  <tr><td class="admin-bookings-loading" colspan="6">Memuat pengguna...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="admin-bookings-panel admin-panel-card" aria-labelledby="adminCorrectionsHeading">
+            <div class="admin-sop-header">
+              <div class="admin-sop-header__title">
+                <span class="admin-sop-eyebrow">PENGAJUAN KOREKSI</span>
+                <h2 id="adminCorrectionsHeading">Pengajuan Koreksi</h2>
+                <p>Kelola pengajuan perubahan data profil mahasiswa yang perlu ditinjau oleh admin.</p>
+              </div>
+              <button class="admin-bookings-refresh" id="refreshCorrections" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6.1 9a6.5 6.5 0 0 1 10.8-2L20 12M4 12l3.1 5a6.5 6.5 0 0 0 10.8-2"/></svg>
+                <span>Muat Ulang</span>
+              </button>
+            </div>
+            <div data-admin-corrections class="admin-corrections">
+              <p class="admin-bookings-loading">Memuat pengajuan...</p>
+            </div>
+          </section>
+
+          <footer class="admin-bookings-footer">PantryBook UNIDA <span>•</span> Pengelolaan pengguna &amp; koreksi profil</footer>
+        </main>
+      </div>
+    </div>
+
+    <dialog class="profile-dialog admin-user-dialog" id="adminUserDialog" aria-labelledby="adminUserDialogTitle">
+      <form id="adminUserForm">
+        <div class="profile-dialog__head">
+          <div><small>Data Internal PantryBook</small><h2 id="adminUserDialogTitle">Tambah Pengguna</h2></div>
+          <button type="button" data-close-admin-user aria-label="Tutup">×</button>
+        </div>
+        <p class="admin-dialog-error" id="adminUserFormError" role="alert" hidden></p>
+        <div class="admin-form-grid">
+          <label>Nama Lengkap<input name="full_name" minlength="2" maxlength="120" required /></label>
+          <label>Email Kampus<input name="email" type="email" maxlength="254" required /></label>
+          <label>Role<select name="role" required><option value="mahasiswa">Mahasiswa</option><option value="admin">Admin</option></select></label>
+          <label>Status<select name="status"><option value="active">Aktif</option><option value="inactive">Tidak Aktif</option></select></label>
+          <label>NIM<input name="nim" maxlength="40" placeholder="Contoh: 422022618001" /></label>
+          <label>Program Studi<input name="program_study" maxlength="120" placeholder="Contoh: Teknik Informatika" /></label>
+          <label>Semester<input name="semester" type="number" min="1" max="14" placeholder="1–14" /></label>
+          <label>Fakultas<input name="faculty" maxlength="120" placeholder="Contoh: Sains dan Teknologi" /></label>
+          <label>Asrama<input name="dormitory_name" maxlength="120" placeholder="Contoh: Asrama Siti Aminah" /></label>
+          <label>Nomor Kamar<input name="room_number" maxlength="40" placeholder="Contoh: 202" /></label>
+          <label class="admin-form-grid__full">Nomor WhatsApp<input name="whatsapp_number" type="tel" maxlength="20" placeholder="Contoh: 081234567890" /></label>
+        </div>
+        <p class="profile-dialog__note">Email akun yang sudah terhubung dengan autentikasi Google/Supabase tidak dapat diubah agar relasi akun tetap aman.</p>
+        <div class="profile-dialog__actions">
+          <button type="button" class="profile-button" data-close-admin-user>Batal</button>
+          <button type="submit" id="adminUserSubmit" class="profile-button profile-button--brown">Simpan Pengguna</button>
+        </div>
+      </form>
+    </dialog>
+
+    <p class="dashboard-notice" id="dashboardNotice" role="status" aria-live="polite" hidden></p>
+  </body>
+</html>

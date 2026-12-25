@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5efe5" />
+    <title>Profil Mahasiswa - PantryBook UNIDA</title>
+    <link rel="icon" type="image/x-icon" href="/assets/pantrybook-favicon.ico" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/script.js" defer></script>
+  </head>
+  <body class="dashboard-page profile-page">
+    <div class="dashboard-layout">
+      <aside class="dashboard-sidebar" aria-label="Navigasi PantryBook"></aside>
+
+      <div class="dashboard-main">
+        <header class="dashboard-topbar">
+          <div class="dashboard-topbar__crumbs"><a href="/dashboard">Beranda</a><span aria-hidden="true">›</span><span aria-current="page">Profil Saya</span><span class="dashboard-connection" data-connection-status><span class="dashboard-status-dot" aria-hidden="true"></span><span data-connection-label>Koneksi Kampus Aktif</span></span></div>
+          <div class="dashboard-topbar__tools">
+            <span class="dashboard-date"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16"/></svg><span data-dashboard-date>Memuat tanggal...</span><span class="dashboard-date__location">Mantingan</span></span>
+            <button class="dashboard-icon-button" type="button" aria-label="Notifikasi" aria-expanded="false" data-notifications-trigger><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4"/></svg><span class="dashboard-notification-dot" aria-hidden="true" hidden></span></button>
+            <a class="dashboard-icon-button" href="#profile-sources" aria-label="Bantuan"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.4 1.6c-1.1 1-2 1.4-2 3M12 17.5h.01"/></svg></a>
+          </div>
+        </header>
+
+        <main class="dashboard-content profile-content">
+          <div class="profile-heading"><h1>Profil Mahasiswa</h1><p>Informasi identitas akun mahasiswa dan data penempatan asrama untuk akses layanan PantryBook UNIDA.</p></div>
+          <p class="auth-message" id="profileMessage" role="alert" hidden></p>
+
+          <section class="profile-card" aria-labelledby="profileName">
+            <div class="profile-hero">
+              <div class="profile-avatar-wrap">
+                <span class="profile-avatar" data-profile-avatar aria-hidden="true">AR</span>
+                <img class="profile-avatar__image" data-profile-photo alt="" hidden />
+                <button class="profile-avatar__camera" type="button" data-open-photo aria-label="Ganti foto profil">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4l1.5-2h5L16 7h4v12H4z"/><circle cx="12" cy="13" r="3"/></svg>
+                </button>
+              </div>
+              <div class="profile-identity">
+                <div class="profile-name-row"><h2 id="profileName" data-profile-name>Memuat profil...</h2><span class="profile-active"><i></i>Akun Aktif</span></div>
+                <span class="profile-nim" data-profile-nim>NIM: Belum tersedia</span>
+                <p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-profile-location>Kampus Mantingan, Ngawi</span></p>
+              </div>
+              <div class="profile-actions">
+                <button type="button" class="profile-button profile-button--brown" data-edit-profile><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 19 1-4 9-9 4 4-9 9-5 1Zm9-12 4 4"/></svg>Edit Profil</button>
+              </div>
+            </div>
+
+            <div class="profile-data">
+              <h3><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 9h8m-8 4h5"/></svg>Data Akademik &amp; Penempatan Asrama</h3>
+              <div class="profile-data-grid">
+                <article class="profile-info-card"><small>Nama Lengkap</small><strong data-profile-fullname>Belum tersedia</strong><span>Dikelola Admin PantryBook</span></article>
+                <article class="profile-info-card"><small>NIM (Nomor Induk Mahasiswa)</small><strong data-profile-nim-full>Belum tersedia</strong><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="10" width="10" height="9" rx="2"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg>Dikelola Admin PantryBook</span></article>
+                <article class="profile-info-card"><small>Program Studi &amp; Semester</small><strong data-profile-study>Belum tersedia</strong><span data-profile-faculty>Belum tersedia</span></article>
+                <article class="profile-info-card"><small>Asrama &amp; Kamar</small><strong data-profile-dorm>Belum tersedia</strong><span class="profile-semester-badge">Aktif Semester Ganjil</span></article>
+                <article class="profile-info-card"><small>Alamat Email Kampus</small><strong data-profile-email>Belum tersedia</strong><span>Google Workspace UNIDA</span></article>
+                <article class="profile-info-card"><small>Nomor Kontak / WhatsApp</small><strong data-profile-whatsapp>Belum diperbarui</strong><span>Bisa Diperbarui</span></article>
+              </div>
+              <div class="profile-source" id="profile-sources"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg><p>Data akademik dirancang untuk sinkronisasi dengan API resmi SIAKAD. Data asrama dan kamar dirancang untuk sinkronisasi dengan API SIKAP atau sistem Pengasuhan. Selama API resmi belum tersedia, data dapat dikelola sementara oleh admin PantryBook UNIDA dan tidak ditampilkan sebagai data tersinkron.</p></div>
+              <button type="button" class="profile-button" data-request-correction>Ajukan Koreksi Data</button>
+              <section class="account-password-card" aria-labelledby="studentPasswordTitle">
+                <h3 id="studentPasswordTitle">Password PantryBook</h3>
+                <p>Akun yang masuk dengan Google juga bisa memakai email dan password. Atur password setelah masuk dengan Google.</p>
+                <form id="studentPasswordForm" class="account-password-form">
+                  <label for="studentNewPassword">Password baru</label>
+                  <input id="studentNewPassword" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="1024" required />
+                  <label for="studentConfirmPassword">Ulangi password baru</label>
+                  <input id="studentConfirmPassword" name="confirm_password" type="password" autocomplete="new-password" minlength="8" maxlength="1024" required />
+                  <button type="submit" class="profile-button profile-button--brown">Simpan Password</button>
+                </form>
+              </section>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <dialog class="profile-dialog" id="profileEditDialog">
+      <form method="dialog" id="profileEditForm">
+        <div class="profile-dialog__head"><div><small>Edit Profil</small><h2 data-profile-dialog-title>Nomor WhatsApp</h2></div><button type="button" data-close-profile aria-label="Tutup">×</button></div>
+        <div id="profileFullNameField" hidden>
+          <label for="profileFullName">Nama lengkap</label>
+          <input id="profileFullName" name="full_name" type="text" autocomplete="name" minlength="2" maxlength="120" placeholder="Nama sesuai data kampus" />
+        </div>
+        <label for="whatsappNumber">Nomor WhatsApp</label>
+        <input id="whatsappNumber" name="whatsapp_number" type="tel" inputmode="tel" autocomplete="tel" minlength="10" maxlength="20" placeholder="Contoh: 081234567890" />
+        <p class="profile-dialog__note" data-profile-dialog-note>Nama, NIM, program studi, semester, dan penempatan asrama dikelola oleh pihak kampus.</p>
+        <div class="profile-dialog__actions"><button type="button" class="profile-button" data-close-profile>Batal</button><button type="submit" class="profile-button profile-button--brown" data-profile-dialog-submit>Simpan WhatsApp</button></div>
+      </form>
+    </dialog>
+
+    <dialog class="profile-dialog profile-photo-dialog" id="profilePhotoDialog">
+      <form id="profilePhotoForm">
+        <div class="profile-dialog__head"><div><small>Foto Profil</small><h2>Ganti Foto Mahasiswa</h2></div><button type="button" data-close-photo aria-label="Tutup">×</button></div>
+        <div class="profile-photo-preview-wrap">
+          <img class="profile-photo-preview" data-photo-preview alt="Preview foto profil" />
+          <span class="profile-photo-preview-fallback" data-photo-preview-fallback>AR</span>
+        </div>
+        <input id="profilePhotoInput" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" hidden />
+        <p class="profile-dialog__note">Pilih JPG, JPEG, PNG, atau WEBP. Ukuran maksimal 5 MB.</p>
+        <div class="profile-dialog__actions">
+          <button type="button" class="profile-button" data-close-photo>Batal</button>
+          <button type="button" class="profile-button" data-select-photo>Pilih Foto</button>
+          <button type="submit" class="profile-button profile-button--brown" data-save-photo disabled>Simpan Foto</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

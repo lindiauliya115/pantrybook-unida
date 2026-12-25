@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5efe5" />
+    <title>Keuangan Pantry - PantryBook UNIDA</title>
+    <link rel="icon" type="image/x-icon" href="/assets/pantrybook-favicon.ico" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/script.js" defer></script>
+  </head>
+  <body class="dashboard-page admin-finance-page">
+    <div class="dashboard-layout">
+      <aside class="dashboard-sidebar" aria-label="Navigasi PantryBook"></aside>
+
+      <div class="dashboard-main">
+        <header class="admin-profile-topbar">
+          <div><strong>PantryBook UNIDA Admin</strong><span>•</span><small>Kampus Putri Mantingan</small></div>
+          <div class="admin-profile-topbar__right"><button class="dashboard-icon-button" type="button" aria-label="Notifikasi" aria-expanded="false" data-notifications-trigger><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4"/></svg><span class="dashboard-notification-dot" aria-hidden="true" hidden></span></button><span class="admin-profile-topbar__user"><span class="admin-profile-avatar-mini" data-finance-initials>AD</span><span data-finance-admin-name>Admin</span></span></div>
+        </header>
+
+        <main class="dashboard-content admin-finance-content">
+          <div class="admin-finance-heading">
+            <div><span class="admin-finance-eyebrow">TRANSPARANSI KAS PANTRY</span><h1>Keuangan Pantry</h1><p>Pencatatan infaq sukarela santriwati dan rekap pengeluaran operasional kebutuhan gas &amp; kebersihan pantry.</p></div>
+            <button class="admin-finance-primary" id="openFinanceTransaction" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-7-7h14"/></svg>Tambah Transaksi</button>
+          </div>
+          <p class="admin-finance-message" id="financeMessage" role="status" aria-live="polite" hidden></p>
+
+          <aside class="admin-finance-trust-note">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>
+            <div><p><strong>Amanah Kotak Infaq Sukarela Fisik:</strong> Seluruh pemasukan kas bersumber murni dari kotak infaq sukarela santriwati di masing-masing dapur asrama yang diambil dan dihitung berkala oleh pengurus tataboga. Tidak ada pungutan wajib atau tarif sewa kompor.</p><small>Catatan: pencatatan merupakan rekap berdasarkan hasil penghitungan fisik oleh pengurus.</small></div>
+          </aside>
+
+          <section class="admin-finance-summary" aria-label="Ringkasan keuangan">
+            <article class="admin-finance-summary-card">
+              <span class="admin-finance-summary-card__icon is-cash" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16m-7 4h3"/></svg></span>
+              <small>Saldo Kas Pantry</small>
+              <strong id="financeCashBalance">Memuat...</strong>
+              <p>Akumulasi seluruh pemasukan dikurangi pengeluaran tercatat.</p>
+            </article>
+            <article class="admin-finance-summary-card">
+              <span class="admin-finance-summary-card__icon is-income" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 8h14v11H5z"/><path d="M5 8V5h14v3m-7 4v4m-2-2h4"/></svg></span>
+              <small id="financeDonationLabel">Infaq pada Periode Terpilih</small>
+              <strong id="financePeriodDonations">Memuat...</strong>
+              <p id="financePeriodCaption">Pemasukan sukarela yang tercatat pada periode.</p>
+            </article>
+            <article class="admin-finance-summary-card">
+              <span class="admin-finance-summary-card__icon is-expense" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></span>
+              <small id="financeExpenseLabel">Pengeluaran pada Periode Terpilih</small>
+              <strong id="financePeriodExpenses">Memuat...</strong>
+              <p>Pengeluaran operasional yang tercatat pada periode.</p>
+            </article>
+          </section>
+
+          <section class="admin-finance-panel" aria-labelledby="financeTransactionsTitle">
+            <div class="admin-finance-panel__heading">
+              <div><h2 id="financeTransactionsTitle">Daftar Transaksi Kas Pantry</h2><p id="financePeriodText">Memuat periode transaksi...</p></div>
+              <div class="admin-finance-panel__actions">
+                <button class="admin-finance-utility" id="openFinanceFilter" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10m-7 6h4"/><circle cx="8" cy="6" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="12" cy="18" r="1.5"/></svg>Filter Periode</button>
+                <button class="admin-finance-utility" id="downloadFinanceReport" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-4-4 4 4 4-4M5 19h14"/></svg>Unduh Rekap</button>
+                <button class="admin-finance-utility admin-finance-utility--icon" id="refreshFinance" type="button" aria-label="Muat ulang transaksi" title="Muat ulang"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6 9a6.5 6.5 0 0 1 10.8-2L20 12M4 12l3.1 5a6.5 6.5 0 0 0 10.8-2"/></svg></button>
+              </div>
+            </div>
+            <div class="admin-finance-table-wrap">
+              <table class="admin-finance-table">
+                <thead><tr><th scope="col">Tanggal</th><th scope="col">Jenis Transaksi</th><th scope="col">Keterangan</th><th scope="col">Jumlah</th></tr></thead>
+                <tbody id="financeTransactionRows"><tr><td class="admin-finance-loading" colspan="4">Memuat transaksi...</td></tr></tbody>
+              </table>
+            </div>
+            <div class="admin-finance-table-footer">
+              <p id="financeResultsCount" aria-live="polite">Memuat data...</p>
+              <div class="admin-finance-pagination"><button id="financePreviousPage" type="button" disabled>Sebelumnya</button><span id="financePageIndicator">1 / 1</span><button id="financeNextPage" type="button" disabled>Berikutnya</button></div>
+              <p class="admin-finance-sync-note"><i aria-hidden="true"></i> Tersimpan di sistem · Belum tersinkron otomatis dengan bendahara</p>
+            </div>
+          </section>
+          <p class="admin-finance-disclaimer">Saldo dihitung dari transaksi yang tercatat di PantryBook. Tidak ada tagihan kepada mahasiswa atau transaksi otomatis dari pemesanan.</p>
+          <footer class="admin-finance-footer">PantryBook UNIDA <span>•</span> Rekap amanah kas pantry</footer>
+        </main>
+      </div>
+    </div>
+
+    <dialog class="admin-finance-dialog" id="financeFilterDialog" aria-labelledby="financeFilterTitle">
+      <form id="financeFilterForm">
+        <div class="admin-finance-dialog__head"><div><small>Periode Transaksi</small><h2 id="financeFilterTitle">Filter Periode</h2></div><button type="button" data-close-finance-filter aria-label="Tutup">×</button></div>
+        <label for="financePeriodSelect">Pilih periode</label>
+        <select id="financePeriodSelect" name="period">
+          <option value="today">Hari ini</option>
+          <option value="week">Minggu ini</option>
+          <option value="month" selected>Bulan ini</option>
+          <option value="custom">Rentang tanggal khusus</option>
+        </select>
+        <div class="admin-finance-date-range" id="financeDateRange" hidden>
+          <label for="financeDateFrom">Dari tanggal<input id="financeDateFrom" name="from" type="date" /></label>
+          <label for="financeDateTo">Sampai tanggal<input id="financeDateTo" name="to" type="date" /></label>
+        </div>
+        <p class="admin-finance-dialog__note">Minggu berjalan dihitung Senin–Minggu berdasarkan tanggal Asia/Jakarta.</p>
+        <div class="admin-finance-dialog__actions"><button type="button" class="profile-button" data-close-finance-filter>Batal</button><button type="submit" class="profile-button profile-button--brown">Terapkan Filter</button></div>
+      </form>
+    </dialog>
+
+    <dialog class="admin-finance-dialog admin-finance-transaction-dialog" id="financeTransactionDialog" aria-labelledby="financeTransactionTitle">
+      <form id="financeTransactionForm">
+        <div class="admin-finance-dialog__head"><div><small>Pencatatan Kas Pantry</small><h2 id="financeTransactionTitle">Tambah Transaksi</h2></div><button type="button" data-close-finance-transaction aria-label="Tutup">×</button></div>
+        <div class="admin-finance-form-grid">
+          <label>Tanggal transaksi<input name="transaction_date" type="date" id="financeTransactionDate" required /></label>
+          <label>Jenis transaksi<select name="transaction_type" id="financeTransactionType" required><option value="donation">Pemasukan sukarela</option><option value="expense">Pengeluaran</option></select></label>
+          <label>Kategori transaksi<select name="category" id="financeTransactionCategory" required></select></label>
+          <label>Nominal (Rupiah)<input name="amount" type="number" min="0.01" max="999999999999.99" step="0.01" inputmode="decimal" placeholder="Contoh: 150000" required /></label>
+          <label class="admin-finance-form-grid__full">Lokasi pantry <span class="admin-finance-optional">(opsional)</span><select name="pantry_location_id" id="financeTransactionLocation"><option value="">Tidak ditentukan</option></select></label>
+          <label class="admin-finance-form-grid__full">Keterangan<input name="description" type="text" maxlength="500" required placeholder="Contoh: Penghitungan kotak infaq dapur asrama" /></label>
+        </div>
+        <p class="admin-finance-dialog__note">Pemasukan hanya untuk pencatatan infaq sukarela. Untuk koreksi, catat transaksi penyeimbang berkategori Koreksi Transaksi dan cantumkan ID transaksi asal pada keterangan; catatan awal tidak dihapus. Tidak ada transaksi otomatis dari booking. Bukti transaksi belum didukung penyimpanan PantryBook.</p>
+        <p class="admin-finance-form-error" id="financeTransactionError" role="alert" hidden></p>
+        <div class="admin-finance-dialog__actions"><button type="button" class="profile-button" data-close-finance-transaction>Batal</button><button type="submit" class="profile-button profile-button--brown">Lanjutkan</button></div>
+      </form>
+    </dialog>
+
+    <dialog class="admin-finance-dialog admin-finance-confirm-dialog" id="financeConfirmDialog" aria-labelledby="financeConfirmTitle">
+      <div>
+        <div class="admin-finance-dialog__head"><div><small>Konfirmasi Pencatatan</small><h2 id="financeConfirmTitle">Simpan transaksi?</h2></div><button type="button" data-close-finance-confirm aria-label="Tutup">×</button></div>
+        <p id="financeConfirmSummary" class="admin-finance-confirm-summary"></p>
+        <p class="admin-finance-dialog__note">Transaksi akan disimpan sebagai catatan baru dan tidak dapat dihapus melalui halaman ini.</p>
+        <div class="admin-finance-dialog__actions"><button type="button" class="profile-button" data-close-finance-confirm>Kembali</button><button type="button" id="confirmFinanceTransaction" class="profile-button profile-button--brown">Simpan Transaksi</button></div>
+      </div>
+    </dialog>
+    <p class="dashboard-notice" id="dashboardNotice" role="status" aria-live="polite" hidden></p>
+  </body>
+</html>

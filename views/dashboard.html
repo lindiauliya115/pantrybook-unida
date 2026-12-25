@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5efe5" />
+    <title>Dashboard Mahasiswa - PantryBook UNIDA</title>
+    <link rel="icon" type="image/x-icon" href="/assets/pantrybook-favicon.ico" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/script.js" defer></script>
+  </head>
+  <body class="dashboard-page">
+    <div class="dashboard-layout" id="dashboard-top">
+      <aside class="dashboard-sidebar" aria-label="Navigasi PantryBook"></aside>
+
+      <div class="dashboard-main">
+        <header class="dashboard-topbar">
+          <div class="dashboard-topbar__crumbs">
+            <a href="/">Beranda</a>
+            <span aria-hidden="true">›</span>
+            <span aria-current="page">Dashboard</span>
+            <span class="dashboard-connection" data-connection-status>
+              <span class="dashboard-status-dot" aria-hidden="true"></span>
+              <span data-connection-label>Koneksi Kampus Aktif</span>
+            </span>
+          </div>
+          <div class="dashboard-topbar__tools">
+            <span class="dashboard-date">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2" /><path d="M8 3v4m8-4v4M4 10h16" /></svg>
+              <span data-dashboard-date>Memuat tanggal...</span>
+              <span class="dashboard-date__location">Mantingan</span>
+            </span>
+            <button class="dashboard-icon-button" type="button" aria-label="Notifikasi" aria-expanded="false" data-notifications-trigger>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4" /><path d="M19 3v3m-1.5-1.5h3" /></svg>
+              <span class="dashboard-notification-dot" aria-hidden="true" hidden></span>
+            </button>
+            <a class="dashboard-icon-button" href="#house-rules" aria-label="Bantuan dan tata tertib">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M9.6 9a2.5 2.5 0 1 1 4.4 1.6c-1.1 1-2 1.4-2 3M12 17.5h.01" /></svg>
+            </a>
+            <span class="dashboard-role-pill" data-profile-role-short>Mahasiswa S1</span>
+          </div>
+        </header>
+
+        <main class="dashboard-content">
+          <section class="dashboard-welcome" id="dashboard-home" aria-labelledby="dashboardGreeting">
+            <div class="dashboard-welcome__copy">
+              <p class="dashboard-eyebrow">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V8l8-4 8 4v12M8 20v-6h8v6M9 9h.01M15 9h.01" /></svg>
+                Gedung Asrama Siti Aminah <span>•</span> Semester Ganjil 1448 H
+              </p>
+              <h1 id="dashboardGreeting">Halo, <span data-profile-greeting>Mahasiswa</span>! <span aria-hidden="true">👋</span></h1>
+            </div>
+            <div class="dashboard-welcome__actions">
+              <a class="dashboard-button dashboard-button--primary" href="/booking/new">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-7-7h14" /></svg>
+                Buat Pemesanan Baru
+              </a>
+              <a class="dashboard-button dashboard-button--light" href="#active-booking">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2" /><path d="M8 9h8m-8 4h5" /></svg>
+                Lihat Pemesanan Saya
+              </a>
+            </div>
+          </section>
+
+          <section class="dashboard-section" id="pantry-availability" aria-labelledby="pantryHeading">
+            <div class="dashboard-section__heading">
+              <div>
+                <h2 id="pantryHeading">Ketersediaan Pantry Hari Ini</h2>
+                <p>Pantau kapasitas kompor di tiap asrama. Maksimal dua kelompok menggunakan pantry secara bersamaan.</p>
+              </div>
+              <span class="dashboard-live-label"><span class="dashboard-status-dot" aria-hidden="true"></span>Info pantry</span>
+            </div>
+
+            <div class="dashboard-pantry-grid" data-dashboard-pantry-grid aria-live="polite">
+              <p class="dashboard-calendar__selection">Memuat data pantry dari database...</p>
+            </div>
+          </section>
+
+          <section class="dashboard-section" id="active-booking" aria-labelledby="bookingHeading">
+            <div class="dashboard-section__heading dashboard-section__heading--compact">
+              <h2 id="bookingHeading">Jadwal Memasak Terdekat Anda</h2>
+              <span class="dashboard-session-id">ID Sesi: —</span>
+            </div>
+            <div class="dashboard-panel dashboard-booking-empty" data-next-booking-container aria-live="polite">
+              <span class="dashboard-booking-empty__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2" /><path d="M8 3v4m8-4v4M4 10h16m-8 4v3" /></svg>
+              </span>
+              <div>
+                <h3>Belum ada sesi memasak aktif</h3>
+                <p>Pilih lokasi dan tanggal pemesanan untuk melihat sesi yang tersedia dari data database.</p>
+              </div>
+              <a class="dashboard-button dashboard-button--primary" href="/booking/new">Buat Pemesanan Baru</a>
+            </div>
+          </section>
+
+          <div class="dashboard-bottom-grid">
+            <section class="dashboard-panel dashboard-calendar" id="weekly-schedule" aria-labelledby="calendarHeading">
+              <div class="dashboard-panel__heading">
+                <div>
+                  <h2 id="calendarHeading">Pratinjau Jadwal Pekan Ini</h2>
+                  <p class="dashboard-calendar__week" data-calendar-week>Kalender pekan berjalan</p>
+                </div>
+                <span class="dashboard-tag">Pekan berjalan</span>
+              </div>
+              <div class="dashboard-calendar__days" role="group" aria-label="Pilih hari pada pekan ini">
+                <button type="button" class="dashboard-day" data-calendar-day aria-pressed="false"><span data-day-label></span><strong data-day-number></strong><i aria-hidden="true"></i></button>
+                <button type="button" class="dashboard-day" data-calendar-day aria-pressed="false"><span data-day-label></span><strong data-day-number></strong><i aria-hidden="true"></i></button>
+                <button type="button" class="dashboard-day" data-calendar-day aria-pressed="false"><span data-day-label></span><strong data-day-number></strong><i aria-hidden="true"></i></button>
+                <button type="button" class="dashboard-day" data-calendar-day aria-pressed="false"><span data-day-label></span><strong data-day-number></strong><i aria-hidden="true"></i></button>
+                <button type="button" class="dashboard-day" data-calendar-day aria-pressed="false"><span data-day-label></span><strong data-day-number></strong><i aria-hidden="true"></i></button>
+                <button type="button" class="dashboard-day" data-calendar-day aria-pressed="false"><span data-day-label></span><strong data-day-number></strong><i aria-hidden="true"></i></button>
+                <button type="button" class="dashboard-day" data-calendar-day aria-pressed="false"><span data-day-label></span><strong data-day-number></strong><i aria-hidden="true"></i></button>
+              </div>
+              <div class="dashboard-calendar__legend">
+                <span>Pilih hari untuk memeriksa ketersediaan sesi pantry.</span>
+                <a href="/booking/new?calendar=1" aria-label="Lihat kalender lengkap">Lihat Kalender Lengkap <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="dashboard-calendar__selection" data-calendar-selection aria-live="polite"><p data-calendar-summary>Pilih hari untuk melihat pratinjau.</p><div data-calendar-sessions></div></div>
+            </section>
+
+            <section class="dashboard-panel dashboard-rules" id="house-rules" aria-labelledby="rulesHeading">
+              <div class="dashboard-panel__heading">
+                <div class="dashboard-rules__title">
+                  <span class="dashboard-rules__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M12 3 20 6v5c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-3Z" /><path d="m8.5 12 2.3 2.3 4.7-5" /></svg>
+                  </span>
+                  <h2 id="rulesHeading">Tata Tertib &amp; Kebersihan</h2>
+                </div>
+                <span class="dashboard-tag dashboard-tag--warm">Wajib Dipatuhi</span>
+              </div>
+              <ul class="dashboard-rule-list">
+                <li><span class="dashboard-rule-check" aria-hidden="true">✓</span><p><strong>Aturan H-1:</strong> Pemesanan wajib diajukan minimal 1 hari sebelumnya melalui pengelola.</p></li>
+                <li><span class="dashboard-rule-check" aria-hidden="true">✓</span><p><strong>Serah Terima Kunci:</strong> Wajib melapor dan mengembalikan kunci segera setelah memasak.</p></li>
+                <li><span class="dashboard-rule-check" aria-hidden="true">✓</span><p><strong>Kebersihan Bersama:</strong> Dilarang meninggalkan peralatan kotor dan pastikan regulator gas aman.</p></li>
+              </ul>
+              <blockquote>Kebersihan sebagian dari iman.</blockquote>
+            </section>
+          </div>
+
+          <p class="auth-message dashboard-auth-message" id="portalMessage" role="alert" hidden></p>
+          <p class="dashboard-notice" id="dashboardNotice" role="status" aria-live="polite" hidden></p>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

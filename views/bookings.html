@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5efe5" />
+    <title>Pemesanan Saya - PantryBook UNIDA</title>
+    <link rel="icon" type="image/x-icon" href="/assets/pantrybook-favicon.ico" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/script.js" defer></script>
+  </head>
+  <body class="dashboard-page bookings-page">
+    <div class="dashboard-layout">
+      <aside class="dashboard-sidebar" aria-label="Navigasi PantryBook"></aside>
+
+      <div class="dashboard-main">
+        <header class="dashboard-topbar">
+          <div class="dashboard-topbar__crumbs">
+            <a href="/dashboard">Beranda</a><span aria-hidden="true">›</span><span aria-current="page">Pemesanan Saya</span>
+            <span class="dashboard-connection" data-connection-status><span class="dashboard-status-dot" aria-hidden="true"></span><span data-connection-label>Kampus Mantingan Aktif</span></span>
+          </div>
+          <div class="dashboard-topbar__tools">
+            <span class="dashboard-date"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16"/></svg><span data-dashboard-date>Memuat tanggal...</span><span class="dashboard-date__location">Mantingan</span></span>
+            <button class="dashboard-icon-button" type="button" aria-label="Notifikasi" aria-expanded="false" data-notifications-trigger><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4"/></svg><span class="dashboard-notification-dot" aria-hidden="true" hidden></span></button>
+            <a class="dashboard-icon-button" href="#house-rules" aria-label="Bantuan"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.4 1.6c-1.1 1-2 1.4-2 3M12 17.5h.01"/></svg></a>
+            <span class="dashboard-role-pill" data-profile-role-short>Mahasiswa S1</span>
+          </div>
+        </header>
+
+        <main class="dashboard-content bookings-content">
+          <div class="bookings-heading">
+            <div><h1>Pemesanan Saya</h1><p>Pantau jadwal dan proses pemesanan. Lengkapi checklist SOP kebersihan sebelum verifikasi kunci pantry.</p></div>
+            <a class="dashboard-button dashboard-button--primary" href="/booking/new"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-7-7h14"/></svg> Pemesanan Baru</a>
+          </div>
+          <div class="booking-filter-bar" role="group" aria-label="Filter pemesanan">
+            <button type="button" class="booking-filter is-active" data-filter="all" aria-pressed="true">Semua Pemesanan <span data-count-all>0</span></button>
+            <button type="button" class="booking-filter" data-filter="active" aria-pressed="false">Mendatang / Aktif <span data-count-active>0</span></button>
+            <button type="button" class="booking-filter" data-filter="pending" aria-pressed="false">Menunggu Verifikasi <span data-count-pending>0</span></button>
+            <button type="button" class="booking-filter" data-filter="completed" aria-pressed="false">Selesai <span data-count-completed>0</span></button>
+          </div>
+          <p class="auth-message dashboard-auth-message" id="bookingsMessage" role="alert" hidden></p>
+          <div class="bookings-grid">
+            <section class="booking-list" aria-label="Daftar pemesanan" data-booking-list>
+              <div class="bookings-loading">Memuat pemesanan...</div>
+            </section>
+            <aside class="booking-detail-panel" aria-label="Detail pemesanan" data-booking-detail>
+              <div class="bookings-loading">Pilih pemesanan untuk melihat detail.</div>
+            </aside>
+          </div>
+          <footer class="bookings-footer" id="house-rules">
+            <div><strong>Bagian Pengasuhan Santriwati &amp; Asrama</strong><span>Pengelola fasilitas pantry kampus</span></div>
+            <a href="#house-rules">Tata Tertib Dapur</a>
+            <a href="/profile">Profil &amp; Kontak Mahasiswa</a>
+            <a href="#house-rules">Panduan Kebersihan</a>
+          </footer>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

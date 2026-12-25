@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5efe5" />
+    <title>Laporan - PantryBook UNIDA</title>
+    <link rel="icon" type="image/x-icon" href="/assets/pantrybook-favicon.ico" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/script.js" defer></script>
+  </head>
+  <body class="dashboard-page admin-reports-page">
+    <div class="dashboard-layout">
+      <aside class="dashboard-sidebar" aria-label="Navigasi PantryBook"></aside>
+
+      <div class="dashboard-main">
+        <header class="admin-profile-topbar">
+          <div><strong>PantryBook UNIDA Admin Tataboga</strong><span>•</span><small>Kampus Putri Mantingan</small></div>
+          <div class="admin-profile-topbar__right"><button class="dashboard-icon-button" type="button" aria-label="Notifikasi" aria-expanded="false" data-notifications-trigger><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4"/></svg><span class="dashboard-notification-dot" aria-hidden="true" hidden></span></button><span class="admin-profile-topbar__user"><span class="admin-profile-avatar-mini" data-report-initials>AD</span><span data-report-admin-name>Admin</span></span></div>
+        </header>
+
+        <main class="dashboard-content admin-reports-content">
+          <section class="admin-reports-heading" aria-labelledby="adminReportsTitle">
+            <div class="admin-reports-heading__copy">
+              <span class="admin-reports-eyebrow">MODUL REKAPITULASI <i></i> TAHUN AKADEMIK BELUM DIATUR</span>
+              <h1 id="adminReportsTitle">Laporan</h1>
+              <p>Ikhtisar sederhana rekapitulasi penggunaan fasilitas pantry dan catatan keuangan kas operasional.</p>
+            </div>
+            <form class="admin-reports-period" id="adminReportPeriodForm">
+              <label for="adminReportPeriod">Periode laporan</label>
+              <select id="adminReportPeriod" name="period">
+                <option value="month">Bulan ini</option>
+                <option value="previous-month">Bulan sebelumnya</option>
+                <option value="year">Tahun ini hingga hari ini</option>
+                <option value="custom">Rentang tanggal khusus</option>
+              </select>
+              <div class="admin-reports-period__range" id="adminReportDateRange" hidden>
+                <label for="adminReportFrom">Dari<input id="adminReportFrom" name="from" type="date" /></label>
+                <label for="adminReportTo">Sampai<input id="adminReportTo" name="to" type="date" /></label>
+              </div>
+              <div class="admin-reports-period__actions">
+                <button class="admin-reports-apply" type="submit">Terapkan Periode</button>
+                <button class="admin-reports-download" id="downloadAdminReport" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-4-4 4 4 4-4M5 19h14"/></svg>Unduh Laporan</button>
+              </div>
+            </form>
+          </section>
+
+          <p class="admin-reports-message" id="adminReportMessage" role="status" aria-live="polite" hidden></p>
+          <p class="admin-reports-period-caption" id="adminReportPeriodCaption">Memuat periode laporan...</p>
+
+          <div class="admin-reports-grid">
+            <section class="admin-reports-card admin-reports-usage" aria-labelledby="adminUsageTitle">
+              <header class="admin-reports-card__heading">
+                <h2 id="adminUsageTitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><path d="M8 4v6m8 4v6"/></svg>Ringkasan Penggunaan Pantry</h2>
+                <span class="admin-reports-pill">Reservasi valid</span>
+              </header>
+
+              <div class="admin-reports-total">
+                <span>Total reservasi terdaftar</span>
+                <strong id="reportTotalReservations">Memuat...</strong>
+                <small>Satu reservasi pada tabel bookings dihitung sebagai satu sesi.</small>
+              </div>
+
+              <section class="admin-reports-locations" aria-labelledby="reportLocationTitle">
+                <div class="admin-reports-section-label"><h3 id="reportLocationTitle">Distribusi Penggunaan Lokasi</h3><span>Berdasarkan reservasi disetujui/selesai</span></div>
+                <div class="admin-reports-location-total" id="reportLocationTotal" aria-hidden="true"></div>
+                <div class="admin-reports-location-list" id="reportLocationDistribution">
+                  <p class="admin-reports-loading">Memuat data lokasi...</p>
+                </div>
+              </section>
+
+              <section class="admin-reports-status" aria-labelledby="reportStatusTitle">
+                <div class="admin-reports-section-label"><h3 id="reportStatusTitle">Status Sesi &amp; SOP</h3><span>Status booking terkini</span></div>
+                <div class="admin-reports-status-grid">
+                  <article class="admin-reports-status-card is-complete"><span><i></i>Sesi selesai SOP</span><strong id="reportSopCompleted">—</strong><small>dengan seluruh template aktif lengkap</small></article>
+                  <article class="admin-reports-status-card is-cancelled"><span><i></i>Dibatalkan</span><strong id="reportCancelled">—</strong><small>status saat laporan dibuat</small></article>
+                  <article class="admin-reports-status-card is-scheduled"><span><i></i>Terjadwal</span><strong id="reportScheduled">—</strong><small>pemesanan berstatus disetujui</small></article>
+                </div>
+                <p class="admin-reports-data-note" id="reportSopNote">Memeriksa kelengkapan data SOP...</p>
+                <p class="admin-reports-data-note" id="reportExcludedNote"></p>
+              </section>
+            </section>
+
+            <section class="admin-reports-card admin-reports-finance" aria-labelledby="adminFinanceTitle">
+              <header class="admin-reports-card__heading">
+                <h2 id="adminFinanceTitle"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18m-12 5h3"/></svg>Ringkasan Keuangan Pantry</h2>
+                <span class="admin-reports-pill is-green">Kas operasional</span>
+              </header>
+
+              <div class="admin-reports-finance-metrics">
+                <article class="admin-reports-finance-metric is-income"><span><i aria-hidden="true">↓</i><span><strong>Total Pemasukan</strong><small>pada periode laporan</small></span></span><b id="reportIncome">Memuat...</b></article>
+                <article class="admin-reports-finance-metric is-expense"><span><i aria-hidden="true">↑</i><span><strong>Total Pengeluaran</strong><small>pada periode laporan</small></span></span><b id="reportExpenses">Memuat...</b></article>
+                <article class="admin-reports-closing-balance"><div><span>Saldo akhir kas</span><strong id="reportClosingBalance">Memuat...</strong></div><small id="reportBalanceCaption">Saldo kumulatif sampai akhir periode</small></article>
+              </div>
+
+              <section class="admin-reports-allocation" aria-labelledby="reportAllocationTitle">
+                <div class="admin-reports-section-label"><h3 id="reportAllocationTitle">Catatan Ringkas Alokasi</h3><span>Realisasi pengeluaran periode ini</span></div>
+                <div class="admin-reports-allocation-list" id="reportExpenseAllocation">
+                  <p class="admin-reports-loading">Memuat alokasi...</p>
+                </div>
+              </section>
+              <p class="admin-reports-transparency-note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg><span>Ringkasan dihitung dari transaksi yang tercatat. Belum ada proses verifikasi bendahara atau pengarsipan otomatis.</span></p>
+            </section>
+          </div>
+
+          <aside class="admin-reports-method-note">
+            <strong>Definisi &amp; kelengkapan data</strong>
+            <span>Reservasi valid adalah booking berstatus disetujui atau selesai; menunggu, ditolak, dan dibatalkan tidak masuk total/distribusi. Status dibaca dari kondisi terkini, bukan riwayat perubahan. Kepatuhan SOP dibandingkan dengan template aktif saat laporan dibuat; versi historis template tidak tersedia.</span>
+          </aside>
+
+          <footer class="admin-reports-footer">
+            <span><strong>PantryBook UNIDA</strong> Kampus Putri Mantingan · Bagian Tataboga</span>
+            <span>Dibuat pada: <strong id="reportGeneratedAt">—</strong> WIB</span>
+            <span>Versi Laporan: <strong id="reportVersion">1.0</strong></span>
+          </footer>
+        </main>
+      </div>
+    </div>
+    <p class="dashboard-notice" id="dashboardNotice" role="status" aria-live="polite" hidden></p>
+  </body>
+</html>

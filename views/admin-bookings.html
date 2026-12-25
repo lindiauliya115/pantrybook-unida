@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5efe5" />
+    <title>Kelola Pemesanan - PantryBook UNIDA</title>
+    <link rel="icon" type="image/x-icon" href="/assets/pantrybook-favicon.ico" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/script.js" defer></script>
+  </head>
+  <body class="dashboard-page admin-bookings-page">
+    <div class="dashboard-layout">
+      <aside class="dashboard-sidebar" aria-label="Navigasi PantryBook"></aside>
+
+      <div class="dashboard-main">
+        <header class="admin-profile-topbar">
+          <div><strong>PantryBook UNIDA</strong><span>•</span><small>Admin Tataboga</small></div>
+          <div class="admin-profile-topbar__right"><button class="dashboard-icon-button" type="button" aria-label="Notifikasi" aria-expanded="false" data-notifications-trigger><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4"/></svg><span class="dashboard-notification-dot" aria-hidden="true" hidden></span></button><span class="admin-profile-topbar__user"><span class="admin-profile-avatar-mini" data-bookings-initials>AD</span><span data-bookings-admin-name>Admin</span></span></div>
+        </header>
+
+        <main class="dashboard-content admin-bookings-content">
+          <div class="admin-bookings-heading">
+            <div><span class="admin-bookings-eyebrow">MANAJEMEN RESERVASI</span><h1>Kelola Pemesanan</h1><p>Tinjau dan kelola permohonan reservasi sesi memasak mahasiswi di Pantry Asrama Siti Aminah dan Uzbekistan.</p></div>
+            <div class="admin-bookings-summary" aria-label="Ringkasan pemesanan">
+              <article class="admin-bookings-summary__item is-pending"><span><i></i>Menunggu</span><strong id="pendingBookingCount">—</strong></article>
+              <article class="admin-bookings-summary__item is-approved"><span><i></i>Disetujui</span><strong id="approvedBookingCount">—</strong></article>
+            </div>
+          </div>
+
+          <section class="admin-bookings-panel admin-sop-panel" aria-labelledby="sopReviewHeading">
+            <div class="admin-sop-header">
+              <div class="admin-sop-header__title">
+                <span class="admin-sop-eyebrow">VERIFIKASI KEBERSIHAN</span>
+                <h2 id="sopReviewHeading">Verifikasi Checklist SOP</h2>
+                <p>Periksa kelengkapan checklist dan kondisi pantry secara langsung sebelum menyetujui.</p>
+              </div>
+              <div class="admin-sop-header__actions">
+                <span class="admin-sop-count" id="sopPendingCount" aria-live="polite">0 Menunggu</span>
+                <button class="admin-bookings-refresh" id="refreshSopReviews" type="button">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6.1 9a6.5 6.5 0 0 1 10.8-2L20 12M4 12l3.1 5a6.5 6.5 0 0 0 10.8-2"/></svg>
+                  <span>Muat Ulang</span>
+                </button>
+              </div>
+            </div>
+            <div class="admin-sop-list" id="sopReviewList" aria-live="polite"><p class="admin-sop-empty">Memuat pengajuan SOP...</p></div>
+          </section>
+          <p class="admin-bookings-message" id="adminBookingsMessage" role="status" aria-live="polite" hidden></p>
+
+          <section class="admin-bookings-panel" aria-label="Daftar pemesanan">
+            <div class="admin-bookings-toolbar">
+              <label class="admin-bookings-search" for="bookingSearch">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m16 16 4 4"/></svg>
+                <input id="bookingSearch" type="search" maxlength="100" placeholder="Cari nama mahasiswi atau kode pemesanan..." autocomplete="off" />
+              </label>
+              <label class="admin-bookings-filter" for="bookingStatusFilter"><span>Filter Status:</span>
+                <select id="bookingStatusFilter">
+                  <option value="all">Semua Status</option>
+                  <option value="pending">Menunggu Persetujuan</option>
+                  <option value="approved">Disetujui</option>
+                  <option value="rejected">Ditolak</option>
+                  <option value="cancelled">Dibatalkan</option>
+                  <option value="completed">Selesai</option>
+                </select>
+              </label>
+              <button class="admin-bookings-refresh" id="refreshBookings" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6.1 9a6.5 6.5 0 0 1 10.8-2L20 12M4 12l3.1 5a6.5 6.5 0 0 0 10.8-2"/></svg><span>Muat Ulang</span></button>
+            </div>
+
+            <div class="admin-bookings-table-wrap">
+              <table class="admin-bookings-table">
+                <thead><tr>
+                  <th scope="col">Kode Pemesanan</th>
+                  <th scope="col">Nama Mahasiswi &amp; NIM</th>
+                  <th scope="col">Lokasi Pantry</th>
+                  <th scope="col">Tanggal</th>
+                  <th scope="col">Sesi Memasak</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Aksi</th>
+                </tr></thead>
+                <tbody id="adminBookingsRows"><tr><td class="admin-bookings-loading" colspan="7">Memuat pemesanan...</td></tr></tbody>
+              </table>
+            </div>
+            <div class="admin-bookings-pagination">
+              <p id="bookingResultsCount" aria-live="polite">Memuat data...</p>
+              <div class="admin-bookings-pagination__controls" aria-label="Navigasi halaman">
+                <button id="bookingPreviousPage" type="button" disabled>Sebelumnya</button>
+                <span id="bookingPageIndicator">1 / 1</span>
+                <button id="bookingNextPage" type="button" disabled>Berikutnya</button>
+              </div>
+            </div>
+          </section>
+          <footer class="admin-bookings-footer">PantryBook UNIDA <span>•</span> Pengelolaan pemesanan pantry</footer>
+        </main>
+      </div>
+    </div>
+
+    <dialog class="admin-booking-dialog" id="bookingDetailDialog" aria-labelledby="bookingDetailTitle">
+      <div class="admin-booking-dialog__content">
+        <header class="admin-booking-dialog__head">
+          <div><span>RINCIAN RESERVASI</span><h2 id="bookingDetailTitle">Detail Pemesanan</h2></div>
+          <button type="button" class="admin-booking-dialog__close" data-close-booking-detail aria-label="Tutup">×</button>
+        </header>
+        <div class="admin-booking-detail-status" id="bookingDetailStatus"></div>
+        <section class="admin-booking-detail-section" aria-labelledby="bookingStudentHeading">
+          <h3 id="bookingStudentHeading">Informasi Mahasiswi &amp; Kelompok</h3>
+          <div class="admin-booking-detail-grid">
+            <div><span>Nama Mahasiswi</span><strong data-booking-detail="student_name"></strong></div>
+            <div><span>NIM</span><strong data-booking-detail="nim"></strong></div>
+            <div><span>Program Studi</span><strong data-booking-detail="program_study"></strong></div>
+            <div><span>Semester</span><strong data-booking-detail="semester"></strong></div>
+            <div><span>Asrama</span><strong data-booking-detail="dormitory_name"></strong></div>
+            <div><span>Kamar</span><strong data-booking-detail="room_number"></strong></div>
+            <div><span>Nama Kelompok</span><strong data-booking-detail="group_name"></strong></div>
+            <div><span>Jumlah Anggota</span><strong data-booking-detail="group_member_count"></strong></div>
+          </div>
+          <p class="admin-booking-data-note">Daftar nama anggota dan Telegram ID tidak tersedia pada struktur database booking saat ini.</p>
+        </section>
+        <section class="admin-booking-detail-section" aria-labelledby="bookingScheduleHeading">
+          <h3 id="bookingScheduleHeading">Jadwal &amp; Lokasi</h3>
+          <div class="admin-booking-detail-grid">
+            <div><span>Lokasi Pantry</span><strong data-booking-detail="pantry_name"></strong></div>
+            <div><span>Alamat / Ruangan Pantry</span><strong data-booking-detail="pantry_address"></strong></div>
+            <div><span>Kompor</span><strong data-booking-detail="stove_name"></strong></div>
+            <div><span>Tanggal</span><strong data-booking-detail="booking_date"></strong></div>
+            <div><span>Sesi Memasak</span><strong data-booking-detail="session_label"></strong></div>
+            <div><span>Waktu</span><strong data-booking-detail="time_range"></strong></div>
+          </div>
+        </section>
+        <section class="admin-booking-detail-section" aria-labelledby="bookingPurposeHeading">
+          <h3 id="bookingPurposeHeading">Catatan Pemesanan</h3>
+          <p class="admin-booking-detail-note" data-booking-detail="purpose"></p>
+          <p class="admin-booking-rejection-note" data-booking-rejection hidden></p>
+        </section>
+        <section class="admin-booking-detail-section" aria-labelledby="bookingHistoryHeading">
+          <h3 id="bookingHistoryHeading">Riwayat Status</h3>
+          <ol class="admin-booking-history" id="bookingStatusHistory"></ol>
+        </section>
+        <p class="admin-booking-action-message" id="bookingActionMessage" role="alert" hidden></p>
+        <div class="admin-booking-dialog__actions">
+          <button type="button" class="profile-button" data-close-booking-detail>Tutup</button>
+          <button type="button" class="profile-button admin-booking-action--reject" id="deleteBookingButton">Hapus Pemesanan</button>
+          <button type="button" class="profile-button admin-booking-action--reject" id="rejectBookingButton" hidden>Tolak Pemesanan</button>
+          <a class="profile-button profile-button--brown admin-booking-key-dialog-link" id="verifyKeyReturnLink" href="/admin/keys" hidden>Verifikasi Kunci</a>
+          <button type="button" class="profile-button profile-button--brown" id="approveBookingButton" hidden>Setujui Pemesanan</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="profile-dialog admin-booking-reject-dialog" id="bookingRejectDialog">
+      <form id="bookingRejectForm">
+        <div class="profile-dialog__head"><div><small>Keputusan Admin</small><h2>Tolak Pemesanan</h2></div><button type="button" data-close-booking-reject aria-label="Tutup">×</button></div>
+        <label for="bookingRejectReason">Alasan penolakan</label>
+        <textarea id="bookingRejectReason" name="reason" minlength="5" maxlength="500" required placeholder="Jelaskan alasan penolakan (5–500 karakter)"></textarea>
+        <p class="profile-dialog__note">Alasan akan tersimpan pada catatan pemesanan dan dapat dilihat pada detail reservasi.</p>
+        <div class="profile-dialog__actions"><button type="button" class="profile-button" data-close-booking-reject>Batal</button><button type="submit" class="profile-button admin-booking-action--reject">Konfirmasi Penolakan</button></div>
+      </form>
+    </dialog>
+    <p class="dashboard-notice" id="dashboardNotice" role="status" aria-live="polite" hidden></p>
+  </body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5efe5" />
+    <title>Profil Admin - PantryBook UNIDA</title>
+    <link rel="icon" type="image/x-icon" href="/assets/pantrybook-favicon.ico" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/script.js" defer></script>
+  </head>
+  <body class="dashboard-page admin-profile-page">
+    <div class="dashboard-layout">
+      <aside class="dashboard-sidebar" aria-label="Navigasi PantryBook"></aside>
+
+      <div class="dashboard-main">
+        <header class="admin-profile-topbar">
+          <div><strong>PantryBook UNIDA Admin</strong><span>•</span><small>Kampus Putri Mantingan</small></div>
+          <div class="admin-profile-topbar__right"><button class="dashboard-icon-button" type="button" aria-label="Notifikasi" aria-expanded="false" data-notifications-trigger><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4"/></svg><span class="dashboard-notification-dot" aria-hidden="true" hidden></span></button><span class="admin-profile-topbar__user"><span class="admin-profile-avatar-mini" data-admin-initials>AD</span><span data-admin-top-name>Admin</span></span></div>
+        </header>
+
+        <main class="dashboard-content admin-profile-content">
+          <div class="admin-profile-heading"><h1>Profil Admin</h1><p>Informasi identitas akun dan otoritas kepengurusan UKM Tataboga PantryBook UNIDA.</p></div>
+          <p class="auth-message" id="adminProfileMessage" role="status" aria-live="polite" hidden></p>
+
+          <section class="admin-profile-card" aria-labelledby="adminProfileName">
+            <div class="admin-profile-banner" aria-hidden="true"><span>UNIDA GONTOR PUTRI</span></div>
+            <div class="admin-profile-summary">
+              <button type="button" class="admin-profile-avatar-wrap" data-open-admin-photo aria-label="Ganti foto profil">
+                <span class="admin-profile-avatar" data-admin-avatar>AD</span>
+                <img class="admin-profile-avatar-image" data-admin-photo alt="" hidden />
+                <span class="admin-profile-avatar-check" aria-hidden="true">✓</span>
+                <span class="admin-profile-camera" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h4l1.5-2h5L16 7h4v12H4z"/><circle cx="12" cy="13" r="3"/></svg></span>
+              </button>
+              <div class="admin-profile-identity">
+                <div class="admin-profile-name-row"><h2 id="adminProfileName" data-admin-name>Memuat profil...</h2><span class="admin-profile-role-pill">Admin PantryBook</span></div>
+                <div class="admin-profile-meta"><span class="admin-profile-active"><i></i>Akun Aktif</span><span data-admin-location>Kampus Putri Mantingan</span></div>
+              </div>
+              <button type="button" class="profile-button profile-button--brown" data-open-admin-edit><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 19 1-4 9-9 4 4-9 9-5 1Zm9-12 4 4"/></svg>Edit Profil</button>
+            </div>
+            <div class="admin-profile-details">
+              <div class="admin-profile-info-grid">
+                <article class="admin-profile-info"><small>Nama Lengkap</small><strong data-admin-fullname>Belum tersedia</strong></article>
+                <article class="admin-profile-info"><small>Peran / Wewenang</small><strong data-admin-role>Admin (ditentukan server)</strong><span class="admin-profile-lock">Otoritas ditetapkan melalui konfigurasi server</span></article>
+                <article class="admin-profile-info"><small>Email Resmi Kampus</small><strong data-admin-email>Belum tersedia</strong></article>
+                <article class="admin-profile-info"><small>Nomor Kontak Operasional</small><strong data-admin-whatsapp>Belum diatur</strong></article>
+                <article class="admin-profile-info"><small>Unit Kepengurusan</small><strong data-admin-unit>Belum diatur</strong></article>
+                <article class="admin-profile-info"><small>Status Akun</small><strong><span class="admin-account-status">Aktif</span> <small class="admin-auth-status">Sesi Google terverifikasi</small></strong></article>
+              </div>
+              <div class="admin-profile-security"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg><p><strong>Ketentuan Keamanan Akses:</strong> Setiap aktivitas modifikasi data pantry, pergantian jadwal, dan pengeluaran kunci terekam dalam log sistem pengurus. Jaga kerahasiaan kredensial Google dan keluar dari akun setelah menggunakan perangkat bersama.</p></div>
+              <form class="admin-profile-password" id="adminPasswordForm">
+                <div><strong>Atur Password PantryBook</strong><p>Setelah masuk dengan Google, simpan password di sini agar akun yang sama juga bisa masuk lewat form email dan password.</p></div>
+                <label for="adminNewPassword">Password baru</label>
+                <input id="adminNewPassword" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="1024" required />
+                <label for="adminConfirmPassword">Ulangi password baru</label>
+                <input id="adminConfirmPassword" name="confirm_password" type="password" autocomplete="new-password" minlength="8" maxlength="1024" required />
+                <button type="submit" class="profile-button profile-button--brown">Simpan Password</button>
+              </form>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <dialog class="profile-dialog" id="adminProfileEditDialog">
+      <form id="adminProfileEditForm">
+        <div class="profile-dialog__head"><div><small>Profil Admin</small><h2>Edit Informasi Kontak</h2></div><button type="button" data-close-admin-edit aria-label="Tutup">×</button></div>
+        <label for="adminWhatsapp">Nomor Kontak Operasional</label>
+        <input id="adminWhatsapp" name="whatsapp_number" type="tel" inputmode="tel" autocomplete="tel" minlength="10" maxlength="20" placeholder="Contoh: 081234567890" />
+        <p class="profile-dialog__note">Nama, email, dan wewenang berasal dari akun Google serta konfigurasi server, sehingga tidak dapat diubah di sini. Unit kepengurusan belum tersedia sebagai data profil.</p>
+        <div class="profile-dialog__actions"><button type="button" class="profile-button" data-close-admin-edit>Batal</button><button type="submit" class="profile-button profile-button--brown">Simpan Perubahan</button></div>
+      </form>
+    </dialog>
+
+    <dialog class="profile-dialog profile-photo-dialog" id="adminProfilePhotoDialog">
+      <form id="adminProfilePhotoForm">
+        <div class="profile-dialog__head"><div><small>Foto Profil</small><h2>Perbarui Foto Admin</h2></div><button type="button" data-close-admin-photo aria-label="Tutup">×</button></div>
+        <div class="profile-photo-preview-wrap"><img class="profile-photo-preview" data-admin-photo-preview alt="Preview foto profil admin"/><span class="profile-photo-preview-fallback" data-admin-photo-fallback>AD</span></div>
+        <input id="adminProfilePhotoInput" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" hidden />
+        <p class="profile-dialog__note">JPG, PNG, atau WEBP hingga 5 MB.</p>
+        <div class="profile-dialog__actions"><button type="button" class="profile-button" data-close-admin-photo>Batal</button><button type="button" class="profile-button" data-select-admin-photo>Pilih Foto</button><button type="submit" class="profile-button profile-button--brown" data-save-admin-photo disabled>Simpan Foto</button></div>
+      </form>
+    </dialog>
+    <p class="dashboard-notice" id="dashboardNotice" role="status" aria-live="polite" hidden></p>
+  </body>
+</html>

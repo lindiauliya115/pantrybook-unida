@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5efe5" />
+    <title>Formulir Pemesanan Sesi - PantryBook UNIDA</title>
+    <link rel="icon" type="image/x-icon" href="/assets/pantrybook-favicon.ico" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/script.js" defer></script>
+  </head>
+  <body class="dashboard-page booking-page">
+    <div class="dashboard-layout">
+      <aside class="dashboard-sidebar" aria-label="Navigasi PantryBook"></aside>
+
+      <div class="dashboard-main">
+        <header class="dashboard-topbar">
+          <div class="dashboard-topbar__crumbs">
+            <a href="/dashboard">Beranda</a>
+            <span aria-hidden="true">›</span>
+            <a href="/booking/new">Pemesanan Pantry</a>
+            <span aria-hidden="true">›</span>
+            <span aria-current="page">Formulir Pemesanan Sesi</span>
+          </div>
+          <div class="dashboard-topbar__tools">
+            <span class="dashboard-date">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2" /><path d="M8 3v4m8-4v4M4 10h16" /></svg>
+              <span data-dashboard-date>Memuat tanggal...</span>
+              <span class="dashboard-date__location">Mantingan</span>
+            </span>
+            <button class="dashboard-icon-button" type="button" aria-label="Notifikasi" aria-expanded="false" data-notifications-trigger>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4" /><path d="M19 3v3m-1.5-1.5h3" /></svg>
+              <span class="dashboard-notification-dot" aria-hidden="true" hidden></span>
+            </button>
+            <a class="dashboard-icon-button" href="#booking-guide" aria-label="Panduan pemesanan">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M9.6 9a2.5 2.5 0 1 1 4.4 1.6c-1.1 1-2 1.4-2 3M12 17.5h.01" /></svg>
+            </a>
+            <span class="dashboard-role-pill" data-profile-role-short>Mahasiswa S1</span>
+          </div>
+        </header>
+
+        <main class="booking-content">
+          <div class="booking-page-heading">
+            <div>
+              <p class="booking-kicker"><span></span> Guided Booking Pantry</p>
+              <h1>Pemesanan Sesi Memasak Pantry</h1>
+              <p>Pilih lokasi, tentukan tanggal H-1, dan tentukan sesi memasak kelompok Anda.</p>
+            </div>
+            <span class="booking-student-badge">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v5c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-3Z" /><path d="m8.5 12 2.3 2.3 4.7-5" /></svg>
+              Khusus Mahasiswa Aktif UNIDA Mantingan
+            </span>
+          </div>
+          <p class="booking-preview-note">Pemesanan akan disimpan setelah data dipilih dan dikonfirmasi.</p>
+
+          <nav class="booking-stepper" aria-label="Tahapan pemesanan">
+            <a class="booking-step is-complete" href="#booking-location" data-wizard-step="1">
+              <span class="booking-step__number">✓</span>
+              <strong>1. Pilih Lokasi</strong>
+              <small>Lokasi dipilih</small>
+            </a>
+            <a class="booking-step is-current" href="#booking-date" data-wizard-step="2" aria-current="step">
+              <span class="booking-step__number">2</span>
+              <strong>2. Pilih Tanggal (H-1)</strong>
+              <small>Tanggal memasak</small>
+            </a>
+            <a class="booking-step" href="#booking-time" data-wizard-step="3">
+              <span class="booking-step__number">3</span>
+              <strong>3. Waktu &amp; Kompor</strong>
+              <small>Sesi dan kompor</small>
+            </a>
+            <a class="booking-step" href="#booking-group" data-wizard-step="4">
+              <span class="booking-step__number">4</span>
+              <strong>4. Data Kelompok</strong>
+              <small>Identitas pemesan</small>
+            </a>
+            <a class="booking-step" href="#booking-summary" data-wizard-step="5">
+              <span class="booking-step__number">5</span>
+              <strong>5. Konfirmasi SOP</strong>
+              <small>Periksa ringkasan</small>
+            </a>
+          </nav>
+
+          <div class="booking-layout">
+            <form class="booking-form" id="bookingForm" novalidate>
+              <section class="booking-card" id="booking-location" aria-labelledby="locationHeading">
+                <div class="booking-card__heading">
+                  <span class="booking-step-badge">1</span>
+                  <h2 id="locationHeading">Pilih Lokasi Pantry</h2>
+                  <span class="booking-card__meta">2 lokasi tersedia</span>
+                </div>
+                <div class="booking-location-grid">
+                  <label class="booking-location-card is-selected" data-location-card>
+                    <input type="radio" name="bookingLocation" value="siti-aminah" data-label="Pantry Siti Aminah (Lt. 1)" data-key-location="Rumah Kaca GB" checked />
+                    <span class="booking-location-card__top">
+                      <span class="booking-square-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h3v3H8zm5 0h3v3h-3zm-5 5h3v3H8zm5 0h3v3h-3z" /></svg>
+                      </span>
+                      <span class="booking-selection-pill">Sesi tersedia <i></i></span>
+                    </span>
+                    <strong class="booking-location-card__name">Pantry Siti Aminah</strong>
+                    <small>Lokasi Lantai 1 (Sayap Barat)</small>
+                    <span class="booking-location-card__divider"></span>
+                    <span class="booking-location-fact">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15h14M7 15l1-5h8l1 5m-8 0v3m6-3v3" /></svg>
+                      Kapasitas: 2 Kompor Gas (Maks. 2 Kelompok)
+                    </span>
+                    <span class="booking-location-fact">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></svg>
+                      Ambil kunci: Rumah Kaca GB
+                    </span>
+                  </label>
+
+                  <label class="booking-location-card" data-location-card>
+                    <input type="radio" name="bookingLocation" value="uzbekistan" data-label="Pantry Uzbekistan" data-key-location="UKM Tataboga" />
+                    <span class="booking-location-card__top">
+                      <span class="booking-square-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h3v3H8zm5 0h3v3h-3zm-5 5h3v3H8zm5 0h3v3h-3z" /></svg>
+                      </span>
+                      <span class="booking-selection-pill">Sesi tersedia <i></i></span>
+                    </span>
+                    <strong class="booking-location-card__name">Pantry Uzbekistan</strong>
+                    <small>Lokasi Lantai Dasar (Area Belakang)</small>
+                    <span class="booking-location-card__divider"></span>
+                    <span class="booking-location-fact">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15h14M7 15l1-5h8l1 5m-8 0v3m6-3v3" /></svg>
+                      Kapasitas: 2 Kompor Gas (Maks. 2 Kelompok)
+                    </span>
+                    <span class="booking-location-fact">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></svg>
+                      Ambil kunci: UKM Tataboga
+                    </span>
+                  </label>
+                </div>
+              </section>
+
+              <section class="booking-card" id="booking-date" aria-labelledby="dateHeading">
+                <div class="booking-card__heading">
+                  <span class="booking-step-badge">2</span>
+                  <h2 id="dateHeading">Pilih Tanggal Memasak</h2>
+                  <span class="booking-card__meta booking-card__meta--warm">Aturan validasi H-1 aktif</span>
+                </div>
+                <div class="booking-info">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5m0-8h.01" /></svg>
+                  <p><strong>Aturan Kampus UNIDA Mantingan:</strong> Pemesanan harus diajukan minimal 1 hari sebelum jadwal memasak untuk verifikasi kelayakan dan jadwal pengurus asrama.</p>
+                </div>
+                <input type="hidden" name="bookingDate" data-booking-date required />
+                <div class="booking-calendar">
+                  <div class="booking-calendar__heading">
+                    <h3 data-booking-month>Memuat kalender...</h3>
+                    <div class="booking-calendar__controls">
+                      <button type="button" aria-label="Bulan sebelumnya" data-booking-month-prev>‹</button>
+                      <button type="button" data-booking-today>Hari Ini</button>
+                      <button type="button" aria-label="Bulan berikutnya" data-booking-month-next>›</button>
+                    </div>
+                  </div>
+                  <div class="booking-calendar__weekdays" aria-hidden="true">
+                    <span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span>
+                  </div>
+                  <div class="booking-calendar__days" data-booking-calendar-days role="group" aria-label="Pilih tanggal memasak"></div>
+                  <div class="booking-calendar__availability-legend" aria-label="Legenda ketersediaan">
+                    <span><i class="booking-calendar__availability--available"></i>Tersedia</span>
+                    <span><i class="booking-calendar__availability--one_group"></i>Hampir penuh</span>
+                    <span><i class="booking-calendar__availability--full"></i>Penuh</span>
+                    <span><i class="booking-calendar__availability--unavailable"></i>Tidak tersedia</span>
+                  </div>
+                  <div class="booking-calendar__selected">
+                    <strong>Tanggal yang Anda tentukan:</strong>
+                    <span data-booking-date-label>Pilih tanggal</span>
+                  </div>
+                  <div class="booking-schedule-preview" data-booking-schedule-preview aria-live="polite">
+                    <p data-booking-schedule-message>Pilih tanggal untuk melihat sesi yang tersedia.</p>
+                    <div data-booking-schedule-sessions></div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="booking-card" id="booking-time" aria-labelledby="timeHeading">
+                <div class="booking-card__heading">
+                  <span class="booking-step-badge">3</span>
+                  <h2 id="timeHeading">Pilih Waktu Mulai &amp; Kompor</h2>
+                  <span class="booking-card__meta">Jam operasional 05:00–21:00 WIB</span>
+                </div>
+                <div class="booking-time-grid">
+                  <label class="booking-field">
+                    <span><strong>Jam Mulai Memasak</strong><small>Jam operasional</small></span>
+                    <select name="bookingTime" data-booking-time>
+                      <option value="06:00">06:00 WIB (Pagi)</option>
+                      <option value="08:00">08:00 WIB (Pagi)</option>
+                      <option value="10:00">10:00 WIB (Pagi)</option>
+                      <option value="12:00">12:00 WIB (Siang)</option>
+                      <option value="14:00">14:00 WIB (Siang)</option>
+                      <option value="16:00" selected>16:00 WIB (Sore)</option>
+                      <option value="18:00">18:00 WIB (Malam)</option>
+                    </select>
+                    <small class="booking-field__hint">Sesi fleksibel sampai kegiatan memasak selesai.</small>
+                  </label>
+                  <div class="booking-time-note">
+                    <span class="booking-note-icon" aria-hidden="true">i</span>
+                    <p><strong>Waktu selesai fleksibel:</strong> Konfirmasikan kepada admin setelah memasak. Kapasitas pantry maksimal 2 kelompok bersamaan.</p>
+                  </div>
+                </div>
+                <div class="booking-stove-heading">
+                  <h3>Pilih Meja / Kompor Gas</h3>
+                  <span>1 dari 2 kompor tersedia pada pratinjau ini</span>
+                </div>
+                <div class="booking-stove-grid">
+                  <label class="booking-stove-card is-selected">
+                    <input type="radio" name="bookingStove" value="1" checked />
+                    <span class="booking-stove-card__icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24"><path d="M4 8h16v11H4zM8 8V5h8v3M8 12h3v3H8zm6 0h2" /></svg>
+                    </span>
+                    <span class="booking-stove-card__main">
+                      <strong>Kompor A (Meja 1)</strong>
+                      <small>Siap digunakan</small>
+                    </span>
+                    <span class="booking-stove-status">Tersedia</span>
+                  </label>
+                  <label class="booking-stove-card is-unavailable">
+                    <input type="radio" name="bookingStove" value="2" />
+                    <span class="booking-stove-card__icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="m8.5 8.5 7 7m0-7-7 7" /></svg>
+                    </span>
+                    <span class="booking-stove-card__main">
+                      <strong>Kompor B (Meja 2)</strong>
+                      <small>Sedang digunakan kelompok lain</small>
+                    </span>
+                    <span class="booking-stove-status">Tidak tersedia</span>
+                  </label>
+                </div>
+                <div class="booking-info booking-info--subtle">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5m0-8h.01" /></svg>
+                  <p><strong>Alur penyelesaian sesi:</strong> Tidak ada batas waktu otomatis. Sesi selesai setelah kelompok menyelesaikan kegiatan dan admin memverifikasi pengembalian kunci fisik di lokasi.</p>
+                </div>
+              </section>
+
+              <section class="booking-card" id="booking-group" aria-labelledby="groupHeading">
+                <div class="booking-card__heading">
+                  <span class="booking-step-badge">4</span>
+                  <h2 id="groupHeading">Data Pemesan &amp; Anggota Kelompok</h2>
+                  <span class="booking-card__meta">Lengkapi identitas pemesan</span>
+                </div>
+                <div class="booking-details-grid">
+                  <label class="booking-field">
+                    <span><strong>Nama Kelompok</strong><em>Wajib</em></span>
+                    <input type="text" name="groupName" minlength="3" maxlength="80" placeholder="Contoh: Kelompok Masak Mawar" required />
+                  </label>
+                  <label class="booking-field">
+                    <span><strong>Nama Penanggung Jawab</strong><em>Otomatis</em></span>
+                    <input type="text" name="responsibleName" data-booking-profile-name placeholder="Memuat profil..." readonly required />
+                    <small class="booking-field__hint">Penanggung jawab kunci dan kebersihan kompor.</small>
+                  </label>
+                  <label class="booking-field">
+                    <span><strong>Program Studi &amp; Semester</strong><em>Identitas mahasiswa</em></span>
+                    <input type="text" name="studyProgram" placeholder="Contoh: Manajemen - Semester 3" autocomplete="organization-title" required />
+                    <small class="booking-field__hint">Fakultas: <input class="booking-inline-input" type="text" name="faculty" placeholder="Nama fakultas" required /></small>
+                  </label>
+                  <label class="booking-field">
+                    <span><strong>Asrama &amp; Kamar</strong><em>Lokasi tempat tinggal</em></span>
+                    <input type="text" name="dormRoom" placeholder="Contoh: Siti Aminah - Kamar 204" required />
+                  </label>
+                  <label class="booking-field">
+                    <span><strong>ID Telegram</strong><em>Wajib aktif</em></span>
+                    <input type="text" name="telegramId" placeholder="@username" autocomplete="username" required />
+                    <small class="booking-field__hint">Untuk koordinasi serah terima kunci.</small>
+                  </label>
+                </div>
+                <div class="booking-member-control">
+                  <div>
+                    <strong>Jumlah Anggota Kelompok</strong>
+                    <small>Anggota termasuk penanggung jawab</small>
+                  </div>
+                  <div class="booking-counter">
+                    <button type="button" data-member-decrement aria-label="Kurangi anggota">−</button>
+                    <label>
+                      <input type="number" name="memberCount" value="5" min="1" max="20" data-member-count required />
+                      <span>mahasiswa</span>
+                    </label>
+                    <button type="button" data-member-increment aria-label="Tambah anggota">+</button>
+                  </div>
+                </div>
+                <label class="booking-field booking-notes-field">
+                  <span><strong>Catatan Menu / Kebutuhan Tambahan</strong><em>Opsional</em></span>
+                  <textarea name="bookingNotes" rows="2" placeholder="Tuliskan catatan untuk pengelola pantry..."></textarea>
+                </label>
+              </section>
+            </form>
+
+            <aside class="booking-aside">
+              <section class="booking-summary-card" id="booking-summary" aria-labelledby="summaryHeading">
+                <div class="booking-summary-card__heading">
+                  <div>
+                    <h2 id="summaryHeading">Ringkasan Pemesanan</h2>
+                    <p>Langkah <span data-summary-step>4</span> dari 5 selesai</p>
+                  </div>
+                  <span class="booking-draft-tag">Draf Pemesanan</span>
+                </div>
+                <dl class="booking-summary-list">
+                  <div><dt>Lokasi Pantry</dt><dd data-summary-location>Pantry Siti Aminah (Lt. 1)</dd></div>
+                  <div><dt>Tanggal Memasak</dt><dd data-summary-date>Memuat tanggal...</dd></div>
+                  <div><dt>Sesi Waktu</dt><dd data-summary-time>Mulai 16:00 WIB</dd></div>
+                  <div><dt>Alokasi Kompor</dt><dd data-summary-stove>Kompor A</dd></div>
+                  <div><dt>Kelompok</dt><dd><span data-summary-members>5</span> Mahasiswa</dd></div>
+                </dl>
+                <div class="booking-key-reminder">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4" /><path d="m11 12 8-8m-3 3 2 2m-5 1 2 2" /></svg>
+                  <p><strong>Titik Pengambilan Kunci:</strong> <span data-summary-key>Rumah Kaca GB</span> (15 menit sebelum sesi dimulai).</p>
+                </div>
+                <label class="booking-agreement">
+                  <input type="checkbox" name="sopAgreement" form="bookingForm" required aria-describedby="bookingAgreementNote" />
+                  <span>Saya berkomitmen mematuhi Tata Tertib Pantry UNIDA, memastikan regulator kompor gas, dan membersihkan area setelah selesai.</span>
+                </label>
+                <p class="booking-agreement-note" id="bookingAgreementNote" data-booking-agreement-note role="status">Centang persetujuan tata tertib untuk mengaktifkan tombol konfirmasi.</p>
+                <button class="booking-confirm-button" type="submit" form="bookingForm" disabled>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6" /></svg>
+                  Konfirmasi
+                </button>
+                <a class="booking-cancel-button" href="/dashboard">Kembali / Batal</a>
+                <p class="booking-submit-note" data-booking-submit-note role="status" aria-live="polite">
+                  Pilih data pemesanan, lalu konfirmasi untuk menyimpan ke database.
+                </p>
+              </section>
+
+              <section class="booking-guide-card" id="booking-guide" aria-labelledby="guideHeading">
+                <h2 id="guideHeading">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM9 8h6M9 12h6M9 16h4" /></svg>
+                  Panduan Reservasi H-1
+                </h2>
+                <ul>
+                  <li>Kunci pantry diambil 15 menit sebelum waktu mulai di Rumah Kaca GB.</li>
+                  <li>Nomor tiket resmi akan diterbitkan setelah admin mengonfirmasi formulir.</li>
+                  <li>Bersihkan wastafel dan kompor wajib selesai sebelum batas akhir sesi.</li>
+                </ul>
+              </section>
+            </aside>
+          </div>
+          <p class="auth-message booking-auth-message" id="portalMessage" role="alert" hidden></p>
+          <p class="dashboard-notice" id="dashboardNotice" role="status" aria-live="polite" hidden></p>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

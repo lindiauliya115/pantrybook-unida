@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5efe5" />
+    <title>Pengelolaan Kunci - PantryBook UNIDA</title>
+    <link rel="icon" type="image/x-icon" href="/assets/pantrybook-favicon.ico" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/script.js" defer></script>
+  </head>
+  <body class="dashboard-page admin-keys-page">
+    <div class="dashboard-layout">
+      <aside class="dashboard-sidebar" aria-label="Navigasi PantryBook"></aside>
+
+      <div class="dashboard-main">
+        <header class="admin-profile-topbar">
+          <div><strong>PantryBook UNIDA Admin Tataboga</strong><span>•</span><small>Kampus Putri Mantingan</small></div>
+          <div class="admin-profile-topbar__right"><button class="dashboard-icon-button" type="button" aria-label="Notifikasi" aria-expanded="false" data-notifications-trigger><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4"/></svg><span class="dashboard-notification-dot" aria-hidden="true" hidden></span></button><span class="admin-profile-topbar__user"><span class="admin-profile-avatar-mini" data-key-initials>AD</span><span data-key-admin-name>Admin</span></span></div>
+        </header>
+
+        <main class="dashboard-content admin-keys-content">
+          <section class="admin-keys-heading" aria-labelledby="adminKeysTitle">
+            <div>
+              <span class="admin-keys-eyebrow"><i></i> OPERASIONAL PANTRY <span>•</span> WAKTU <strong id="keyJakartaClock">Memuat waktu WIB...</strong></span>
+              <h1 id="adminKeysTitle">Pengelolaan Kunci</h1>
+              <p>Pencatatan serah terima dan pengembalian kunci fisik pantry berdasarkan reservasi yang tercatat.</p>
+            </div>
+            <div class="admin-keys-heading__mark" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="17" cy="30" r="8"/><path d="m23 24 17-17m-7 7 6 6m-12 0 6 6"/></svg></div>
+          </section>
+
+          <aside class="admin-keys-procedure" aria-label="Prosedur pengambilan dan pengembalian kunci">
+            <span class="admin-keys-procedure__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v5c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <div><strong>Prosedur Pengambilan &amp; Pengembalian Kunci Fisik</strong><p>Verifikasi dan serah terima kunci fisik dilakukan langsung oleh Admin Pengurus di Pos Rumah Kaca GB / Pos Tataboga. Mahasiswi wajib memperlihatkan kode pemesanan sebelum mengambil dan setelah mengembalikan kunci fisik beserta checklist kebersihan dapur.</p></div>
+          </aside>
+
+          <section class="admin-keys-summary" aria-label="Ringkasan status kunci">
+            <article><span>Belum mengambil kunci</span><strong id="keySummaryAwaitingPickup">—</strong></article>
+            <article><span>Sedang dipinjam</span><strong id="keySummaryBorrowed">—</strong></article>
+            <article><span>Sudah dikembalikan</span><strong id="keySummaryReturned">—</strong></article>
+            <article class="is-overdue"><span>Terlambat dikembalikan</span><strong id="keySummaryOverdue">—</strong></article>
+          </section>
+
+          <section class="admin-keys-records" aria-labelledby="keyRecordsTitle">
+            <div class="admin-keys-records__top">
+              <div><span class="admin-keys-section-kicker">CATATAN OPERASIONAL</span><h2 id="keyRecordsTitle">Serah Terima Kunci Pantry</h2><p>Pemesanan berstatus disetujui/selesai pada tanggal pilihan dan kunci yang masih dipinjam.</p></div>
+              <div class="admin-keys-today-card"><span class="admin-keys-today-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3v3m10-3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v13H4V6a1 1 0 0 1 1-1Z"/><path d="m9 14 2 2 4-4"/></svg></span><span><small id="keyDateTotalLabel">Reservasi kunci hari ini</small><strong id="keyDateTotal">—</strong></span></div>
+            </div>
+
+            <form class="admin-keys-filters" id="keyHandoverFilters">
+              <label class="admin-keys-search" for="keySearch"><span class="visually-hidden">Cari pemesanan</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/></svg><input id="keySearch" name="search" type="search" maxlength="100" placeholder="Cari kode pemesanan, nama, atau kamar..." autocomplete="off" /></label>
+              <label class="admin-keys-filter" for="keyLocationFilter"><span>Lokasi pantry</span><select id="keyLocationFilter" name="locationId"><option value="all">Semua lokasi</option></select></label>
+              <label class="admin-keys-filter admin-keys-filter--date" for="keyDateFilter"><span>Tanggal sesi</span><input id="keyDateFilter" name="date" type="date" required /></label>
+              <label class="admin-keys-filter" for="keyStatusFilter"><span>Status kunci</span><select id="keyStatusFilter" name="status"><option value="all">Semua status</option><option value="reserved">Belum diambil</option><option value="borrowed">Sedang dipinjam</option><option value="overdue">Terlambat</option><option value="returned">Sudah dikembalikan</option></select></label>
+            </form>
+
+            <p class="admin-keys-message" id="keyHandoverMessage" role="status" aria-live="polite" hidden></p>
+
+            <div class="admin-keys-table-wrap">
+              <table class="admin-keys-table">
+                <thead><tr><th scope="col">Kode Pemesanan</th><th scope="col">Nama Mahasiswi &amp; Kamar</th><th scope="col">Lokasi Pantry &amp; Kompor</th><th scope="col">Sesi Waktu</th><th scope="col">Penyerahan Kunci</th><th scope="col">Pengembalian Kunci</th><th scope="col">Aksi Admin</th></tr></thead>
+                <tbody id="keyHandoverRows"><tr><td class="admin-keys-empty" colspan="7">Memuat catatan serah terima...</td></tr></tbody>
+              </table>
+            </div>
+
+            <div class="admin-keys-table-footer">
+              <p id="keyHandoverCount">Memuat catatan...</p>
+              <div class="admin-keys-pagination"><button id="keyPagePrevious" type="button" aria-label="Halaman sebelumnya" disabled>‹</button><span id="keyPageLabel">—</span><button id="keyPageNext" type="button" aria-label="Halaman berikutnya" disabled>›</button></div>
+            </div>
+            <div class="admin-keys-legend" aria-label="Legenda status kunci"><span><i class="is-not-picked"></i>Belum Diambil</span><span><i class="is-borrowed"></i>Sudah Diambil</span><span><i class="is-returned"></i>Sudah Dikembalikan</span></div>
+          </section>
+
+          <section class="admin-keys-inventory" aria-labelledby="keyInventoryTitle">
+            <div class="admin-keys-records__top"><div><span class="admin-keys-section-kicker">INVENTARIS FISIK</span><h2 id="keyInventoryTitle">Daftar Kunci Pantry</h2><p>Daftarkan kunci fisik yang benar-benar tersedia agar sistem dapat mengalokasikannya ke booking yang disetujui.</p></div></div>
+            <form id="keyInventoryForm" class="admin-keys-inventory-form">
+              <label class="admin-keys-filter" for="keyInventoryCode"><span>Kode kunci</span><input id="keyInventoryCode" name="keyCode" type="text" maxlength="40" pattern="[A-Za-z0-9][A-Za-z0-9._-]{1,39}" placeholder="Contoh: SA-K01" required /></label>
+              <label class="admin-keys-filter" for="keyInventoryLocation"><span>Lokasi pantry</span><select id="keyInventoryLocation" name="locationId" required><option value="">Pilih lokasi</option></select></label>
+              <button class="admin-keys-action" type="submit">Daftarkan Kunci</button>
+            </form>
+            <p id="keyInventoryMessage" class="admin-keys-message" role="status" aria-live="polite" hidden></p>
+            <div class="admin-keys-table-wrap"><table class="admin-keys-table admin-keys-inventory-table"><thead><tr><th>Kode Kunci</th><th>Lokasi Pantry</th><th>Status</th><th>Catatan Kondisi</th><th>Aksi</th></tr></thead><tbody id="keyInventoryRows"><tr><td colspan="5" class="admin-keys-empty">Memuat inventaris kunci...</td></tr></tbody></table></div>
+          </section>
+
+          <section class="admin-keys-history" aria-labelledby="keyHistoryTitle">
+            <div class="admin-keys-records__top">
+              <div><span class="admin-keys-section-kicker">ARSIP TRANSAKSI</span><h2 id="keyHistoryTitle">Riwayat Serah Terima</h2><p>Catatan penyerahan dan pengembalian yang tersimpan permanen di database. Pengarsipan tidak menghapus jejak audit.</p></div>
+              <div class="admin-keys-history-controls">
+                <button type="button" class="admin-row-action" id="keyHistoryToggleArchived" aria-pressed="false">Lihat Arsip</button>
+              </div>
+            </div>
+            <div class="admin-keys-table-wrap"><table class="admin-keys-table admin-keys-history-table"><thead><tr><th>Kode Pemesanan</th><th>Mahasiswa</th><th>Aktivitas</th><th>Waktu</th><th>Admin</th><th>Catatan</th><th>Aksi</th></tr></thead><tbody id="keyHistoryRows"><tr><td colspan="7" class="admin-keys-empty">Memuat riwayat...</td></tr></tbody></table></div>
+            <div class="admin-keys-table-footer"><p id="keyHistoryCount">Memuat riwayat...</p><div class="admin-keys-pagination"><button id="keyHistoryPrevious" type="button" aria-label="Riwayat sebelumnya" disabled>‹</button><span id="keyHistoryPageLabel">—</span><button id="keyHistoryNext" type="button" aria-label="Riwayat berikutnya" disabled>›</button></div></div>
+          </section>
+
+          <section class="admin-keys-guidance" aria-label="Ketentuan dan pemeriksaan">
+            <article class="admin-keys-guidance-card admin-keys-guidance-card--deadline">
+              <span class="admin-keys-guidance-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+              <div><h2>Ketentuan Batas Waktu Kunci</h2><p>Kunci fisik wajib dikembalikan maksimal 10 menit setelah sesi memasak selesai. Keterlambatan akan dikenakan sanksi tata tertib dapur asrama.</p><small>Sistem menandai keterlambatan dan durasinya untuk tindak lanjut pengurus. Tidak ada denda otomatis.</small></div>
+            </article>
+            <article class="admin-keys-guidance-card admin-keys-guidance-card--clean">
+              <span class="admin-keys-guidance-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/><path d="M12 3a9 9 0 1 0 9 9"/></svg></span>
+              <div><h2>Verifikasi Pengembalian Kunci</h2><p>Setelah mahasiswa mengirim checklist SOP dan mengembalikan kunci fisik secara langsung, admin cukup menekan tombol <strong>Verifikasi Kunci Dikembalikan</strong> untuk menyelesaikan reservasi dan mengembalikan status kunci menjadi tersedia.</p><small>Waktu pengembalian dan identitas admin tercatat otomatis di database.</small></div>
+            </article>
+          </section>
+
+          <footer class="admin-keys-footer"><span><strong>PantryBook UNIDA</strong> Kampus Putri Mantingan · Bagian Tataboga</span><span>Catatan serah terima berdasarkan log fisik yang tersimpan di sistem.</span></footer>
+        </main>
+      </div>
+    </div>
+
+    <dialog class="admin-keys-dialog" id="keyActionDialog" aria-labelledby="keyActionTitle">
+      <form class="admin-keys-dialog__form" method="dialog" id="keyActionForm">
+        <button class="admin-keys-dialog__close" type="button" id="keyActionClose" aria-label="Tutup">×</button>
+        <span class="admin-keys-dialog__eyebrow" id="keyActionEyebrow">SERAH TERIMA KUNCI</span>
+        <h2 id="keyActionTitle">Konfirmasi</h2>
+        <p class="admin-keys-dialog__intro" id="keyActionIntro"></p>
+        <dl class="admin-keys-dialog__booking">
+          <div><dt>Kode booking</dt><dd id="keyActionCode">—</dd></div>
+          <div><dt>Mahasiswi &amp; kamar</dt><dd id="keyActionStudent">—</dd></div>
+          <div><dt>Lokasi &amp; kompor</dt><dd id="keyActionPantry">—</dd></div>
+          <div id="keyActionPhysicalKeyRow"><dt>Kode kunci fisik</dt><dd id="keyActionPhysicalKey">—</dd></div>
+          <div><dt>Jadwal sesi</dt><dd id="keyActionSession">—</dd></div>
+          <div id="keyActionActualHandoverRow" hidden><dt>Waktu penyerahan aktual</dt><dd id="keyActionActualHandoverTime">—</dd></div>
+          <div id="keyActionHandoverRow" hidden><dt>Waktu pengambilan</dt><dd id="keyActionHandoverTime">—</dd></div>
+        </dl>
+        <div class="admin-keys-dialog__verification" id="keyPickupVerification">
+          <label><input id="keyIdentityChecked" type="checkbox" /><span>Saya telah memastikan identitas mahasiswi dan mencocokkan kode pemesanan sebelum menyerahkan kunci.</span></label>
+        </div>
+        <p class="admin-keys-dialog__error" id="keyActionError" role="alert" hidden></p>
+        <div class="admin-keys-dialog__actions"><button type="button" class="admin-keys-dialog__cancel" id="keyActionCancel">Batalkan</button><button type="button" class="admin-keys-dialog__confirm" id="keyActionConfirm" disabled>Ya, Konfirmasi Penyerahan</button></div>
+      </form>
+    </dialog>
+
+    <p class="dashboard-notice" id="dashboardNotice" role="status" aria-live="polite" hidden></p>
+  </body>
+</html>

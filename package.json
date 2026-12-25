@@ -1,0 +1,26 @@
+{
+  "name": "pantrybook-unida",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PantryBook UNIDA with Google OAuth2 and server-side role authorization",
+  "engines": {
+    "node": ">=22 <23"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test",
+    "db:migrate": "node src/db/migrate.js up",
+    "db:rollback": "node src/db/migrate.js down"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.119.2",
+    "connect-pg-simple": "10.0.0",
+    "dotenv": "18.0.10",
+    "express": "5.3.0",
+    "express-rate-limit": "8.7.5",
+    "express-session": "1.19.0",
+    "helmet": "8.3.0",
+    "multer": "^2.0.2",
+    "pg": "8.23.1"
+  }
+}
